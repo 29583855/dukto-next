@@ -19,6 +19,26 @@ from ios_storage import wait_entries
 from ios_simulator import run
 
 
+# 日期：2026-11-30；启动相同身份的独立服务，失败时回收进程，不重试或改写产品资料。
+def start_next_service(probe, state, port):
+    process = subprocess.Popen([str(probe), "serve", "start", "--bind", "127.0.0.1",
+                                "--port", port, "--state-directory", str(state), "--json"],
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8")
+    try:
+        with selectors.DefaultSelector() as selector:
+            selector.register(process.stdout, selectors.EVENT_READ)
+            if not selector.select(timeout=15):
+                raise RuntimeError("独立macOS Next服务未按期启动")
+            listening = json.loads(process.stdout.readline())
+        if listening.get("event") != "service-listening" or str(listening.get("port")) != port:
+            raise RuntimeError("独立服务启动事件或端口错误")
+        return process, listening
+    except Exception:
+        process.terminate()
+        process.communicate(timeout=10)
+        raise
+
+
 # 日期：2026-11-26；使用公开证书摘要生成测试源码，配对令牌不进入源码、日志或最终附件。
 def verify_next(device, build, documents, probe, original_pid):
     report = {"passed": False, "deviceTest": False, "wifiDiscoveryTest": False,
@@ -45,25 +65,22 @@ def verify_next(device, build, documents, probe, original_pid):
             permissions = ["--allow-browse", "--allow-download", "--allow-upload"]
             service_command(probe, state, ["serve", "share", "add", "--share", "docs",
                                            "--path", str(shared), *permissions])
-            with socket.socket() as reservation:
+            # 日期：2026-11-30；同时预留两个不同端口，资料迁移时停止原端点后切换服务。
+            with socket.socket() as reservation, socket.socket() as alternate:
                 reservation.bind(("127.0.0.1", 0))
+                alternate.bind(("127.0.0.1", 0))
                 port = str(reservation.getsockname()[1])
-            process = subprocess.Popen([str(probe), "serve", "start", "--bind", "127.0.0.1",
-                                        "--port", port, "--state-directory", str(state), "--json"],
-                                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8")
-            with selectors.DefaultSelector() as selector:
-                selector.register(process.stdout, selectors.EVENT_READ)
-                if not selector.select(timeout=15):
-                    raise RuntimeError("独立macOS Next服务未按期启动")
-                listening = json.loads(process.stdout.readline())
-            if listening.get("event") != "service-listening" or not listening.get("port"):
-                raise RuntimeError("独立服务启动事件错误")
+                migration_port = str(alternate.getsockname()[1])
+            if port == migration_port:
+                raise RuntimeError("资料迁移未取得不同端口")
+            process, listening = start_next_service(probe, state, port)
             source = Path(__file__).resolve().parent / "ios-ui"
             swift = (source / "NextServerTests.swift").read_text("utf-8")
             fingerprint = identity["fingerprint"]
             if len(fingerprint) != 64 or any(c not in "0123456789abcdefABCDEF" for c in fingerprint):
                 raise RuntimeError("服务指纹不是64位十六进制")
             swift = swift.replace("__NEXT_TARGET__", "127.0.0.1:" + str(listening["port"]))
+            swift = swift.replace("__NEXT_MIGRATION_TARGET__", "127.0.0.1:" + migration_port)
             swift = swift.replace("__NEXT_FINGERPRINT__", fingerprint)
             generated = build / "next-ui" / "NextServerTests.swift"
             generated.parent.mkdir()
@@ -90,7 +107,18 @@ def verify_next(device, build, documents, probe, original_pid):
             for operation, test in [("pair", "testNextPairAndBrowse"),
                                     ("download", "testNextDownload"),
                                     ("upload", "testNextUploadDirectory"),
-                                    ("profiles", "testManagePairedProfile")]:
+                                    ("profiles-migrate", "testMigratePairedProfile"),
+                                    ("profiles-cancel", "testCancelProfileDeletion"),
+                                    ("profiles-delete", "testDeletePairedProfile")]:
+                if operation == "profiles-migrate":
+                    process.terminate()
+                    out, err = process.communicate(timeout=10)
+                    (build / "ios-next-service-original-events.jsonl").write_text(out, "utf-8")
+                    (build / "ios-next-service-original-stderr.txt").write_text(err, "utf-8")
+                    process = None
+                    process, _ = start_next_service(probe, state, migration_port)
+                    if service_command(probe, state, ["serve", "clients"]) != clients:
+                        raise RuntimeError("切换服务端口改变了原客户端授权")
                 command(log, *arguments, "-only-testing:MobileSendTests/MobileSendTests/" + test,
                         "-resultBundlePath", build / ("ios-next-" + operation + ".xcresult"),
                         "test-without-building", timeout=600)
@@ -100,7 +128,8 @@ def verify_next(device, build, documents, probe, original_pid):
                     if len(clients["entries"]) != 1 or clients["entries"][0].get("revoked"):
                         raise RuntimeError("独立服务未登记唯一有效iOS客户端")
                     profile, = documents.parent.rglob("profile-default.json")
-                    if json.loads(profile.read_bytes())["client"] != clients["entries"][0]["client"]:
+                    original_profile = json.loads(profile.read_bytes())
+                    if original_profile["client"] != clients["entries"][0]["client"]:
                         raise RuntimeError("客户端资料和服务端授权身份不匹配")
                     pairing_file.unlink()
                     report["checks"].extend(["uiPairWithPinnedFingerprint", "uiAuthenticatedBrowse"])
@@ -119,12 +148,27 @@ def verify_next(device, build, documents, probe, original_pid):
                     wait_entries(documents, fixtures[1:], "a-next-upload")
                     report["checks"].extend(["uiFilesDirectoryUploadAndIndependentServerReadBack",
                                              "keepBothPreservesOriginal", "uploadSourcePreserved"])
+                elif operation == "profiles-migrate":
+                    migrated_bytes = profile.read_bytes()
+                    if json.loads(migrated_bytes) != dict(original_profile, port=migration_port):
+                        raise RuntimeError("实际迁移端口后，原身份或凭据发生非预期变化")
+                    report["profileMigration"] = {
+                        "originalPort": port, "newPort": migration_port, "originalEndpointStopped": True,
+                        "changedFields": ["port"], "identityAndCredentialPreserved": True,
+                        "independentProfileReadback": True}
+                    report["checks"].append("uiProfileListSelectAndMigrateToDifferentPort")
+                elif operation == "profiles-cancel":
+                    if profile.read_bytes() != migrated_bytes:
+                        raise RuntimeError("取消删除改变了连接资料原字节")
+                    if service_command(probe, state, ["serve", "clients"]) != clients:
+                        raise RuntimeError("取消删除改变了远端授权")
+                    report["checks"].append("uiCancelDeletionPreservesExactProfileBytes")
                 else:
                     if profile.exists() or service_command(probe, state, ["serve", "clients"]) != clients:
                         raise RuntimeError("删除后本地资料或远端授权状态错误")
                     if (documents / "bundle/中文 sample.bin").read_bytes() != payload:
                         raise RuntimeError("删除资料改变了已下载文件")
-                    report["checks"].extend(["uiProfileListSelectAndValidate", "uiCancelThenDeleteProfile",
+                    report["checks"].extend(["uiConfirmedDeletionRemovesLocalProfile",
                                              "downloadAndRemoteAuthorizationPreserved"])
             report["passed"] = True
             report["visualReviewPending"] = True

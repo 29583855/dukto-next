@@ -221,12 +221,23 @@ final class MobileSendTests: XCTestCase {
 
     // 日期：2026-11-26；参数逐键从真实键盘输入，完成键退出键盘后才继续滚动。
     @MainActor
-    func serverEnter(_ app: XCUIApplication, _ label: String, _ value: String) throws {
+    func serverEnter(_ app: XCUIApplication, _ label: String, _ value: String,
+                     replacingExisting: Bool = false) throws {
         let field = app.textFields[label]
         serverSeek(app, field)
         XCTAssertTrue(field.isHittable)
         field.tap()
         dismissKeyboardTeaching(app)
+        if replacingExisting {
+            // 日期：2026-11-30；点到文本末尾，再逐键删除原值，最后读取实际新地址。
+            let previous = try XCTUnwrap(field.value as? String)
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+            let delete = app.keyboards.firstMatch.descendants(matching: .any).matching(
+                NSPredicate(format: "identifier ==[c] %@ OR label ==[c] %@", "delete", "delete")
+            ).firstMatch
+            XCTAssertTrue(delete.waitForExistence(timeout: 5), "系统键盘缺少删除键")
+            for _ in previous { delete.tap() }
+        }
         try tapKeyboard(app, value)
         XCTAssertEqual(field.value as? String, value)
         capture(app, "next-field-entered")
@@ -365,9 +376,9 @@ final class MobileSendTests: XCTestCase {
         serverStatus(app, "任务状态：completed")
     }
 
-    // 日期：2026-11-29；选择真实列表项，验证已保存端点，取消后再确认删除。
+    // 日期：2026-11-30；从列表选择资料，实际改到原身份服务的新端口并验证保存。
     @MainActor
-    func testManagePairedProfile() throws {
+    func testMigratePairedProfile() throws {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "org.duktonext.mobile")
         app.activate()
@@ -383,18 +394,43 @@ final class MobileSendTests: XCTestCase {
         let target = app.textFields["新服务器 IP:端口"]
         serverSeek(app, target)
         XCTAssertEqual(target.value as? String, "__NEXT_TARGET__")
+        try serverEnter(app, "新服务器 IP:端口", "__NEXT_MIGRATION_TARGET__", replacingExisting: true)
         let save = app.buttons["验证新地址并保存"]
         serverSeek(app, save)
         save.tap()
         serverStatus(app, "新地址通过原服务身份认证")
+        XCTAssertEqual(target.value as? String, "__NEXT_MIGRATION_TARGET__")
+    }
+
+    // 日期：2026-11-30；取消真实删除对话框，独立宿主在本步骤后核对资料字节与授权。
+    @MainActor
+    func testCancelProfileDeletion() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "org.duktonext.mobile")
+        app.activate()
+        defer { capture(app, "next-profile-cancel-final") }
         let remove = app.buttons["删除本机资料…"]
-        for action in ["Cancel", "OK"] {
-            serverSeek(app, remove)
-            remove.tap()
-            let button = app.buttons[action]
-            XCTAssertTrue(button.waitForExistence(timeout: 10) && button.isHittable)
-            button.tap()
-        }
+        serverSeek(app, remove)
+        remove.tap()
+        let cancel = app.buttons["Cancel"]
+        XCTAssertTrue(cancel.waitForExistence(timeout: 10) && cancel.isHittable)
+        cancel.tap()
+        XCTAssertTrue(remove.isEnabled)
+    }
+
+    // 日期：2026-11-30；确认真实删除对话框并刷新列表，宿主核对文件消失及下载保留。
+    @MainActor
+    func testDeletePairedProfile() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "org.duktonext.mobile")
+        app.activate()
+        defer { capture(app, "next-profile-delete-final") }
+        let remove = app.buttons["删除本机资料…"]
+        serverSeek(app, remove)
+        remove.tap()
+        let confirm = app.buttons["OK"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10) && confirm.isHittable)
+        confirm.tap()
         serverStatus(app, "已删除本机资料")
         XCTAssertFalse(remove.isEnabled)
         let refresh = app.buttons["刷新首页"]
