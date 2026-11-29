@@ -76,6 +76,9 @@ def verify_next(device, build, documents, probe, original_pid):
                          "-derivedDataPath", build / "next-ui-derived", "CODE_SIGNING_ALLOWED=NO",
                          "CODE_SIGNING_REQUIRED=NO", "-parallel-testing-enabled", "NO"]
             command(log, *arguments, "build-for-testing", timeout=360)
+            command(log, *arguments, "-only-testing:MobileSendTests/MobileSendTests/testPreparePairingForm",
+                    "-resultBundlePath", build / "ios-next-prepare.xcresult", "test-without-building", timeout=600)
+            report["checks"].append("uiEndpointAndFingerprintEnteredBeforeIssuingCredential")
             # 日期：2026-11-26；测试宿主编译完成才颁发短时凭据，避免工具链耗时消耗配对有效期。
             offer = service_command(probe, state, ["serve", "pairing", "--share", "docs", *permissions])
             credential = Path(offer["credentialFile"])
@@ -87,7 +90,8 @@ def verify_next(device, build, documents, probe, original_pid):
             # 日期：2026-11-26；系统选择器读到的JSON来自实际R6接收，宿主只核对，不补写应用内容。
             for operation, test in [("pair", "testNextPairAndBrowse"),
                                     ("download", "testNextDownload"),
-                                    ("upload", "testNextUploadDirectory")]:
+                                    ("upload", "testNextUploadDirectory"),
+                                    ("profiles", "testManagePairedProfile")]:
                 command(log, *arguments, "-only-testing:MobileSendTests/MobileSendTests/" + test,
                         "-resultBundlePath", build / ("ios-next-" + operation + ".xcresult"),
                         "test-without-building", timeout=600)
@@ -96,6 +100,9 @@ def verify_next(device, build, documents, probe, original_pid):
                     clients = service_command(probe, state, ["serve", "clients"])
                     if len(clients["entries"]) != 1 or clients["entries"][0].get("revoked"):
                         raise RuntimeError("独立服务未登记唯一有效iOS客户端")
+                    profile, = documents.parent.rglob("profile-default.json")
+                    if json.loads(profile.read_bytes())["client"] != clients["entries"][0]["client"]:
+                        raise RuntimeError("客户端资料和服务端授权身份不匹配")
                     pairing_file.unlink()
                     report["checks"].extend(["uiPairWithPinnedFingerprint", "uiAuthenticatedBrowse"])
                 elif operation == "download":
@@ -104,7 +111,7 @@ def verify_next(device, build, documents, probe, original_pid):
                         ("bundle/空目录", None), ("bundle/a-next-upload", None),
                         ("bundle/a-next-upload/keep-original.bin", b"preserve-server-original")], "bundle")
                     report["checks"].append("uiDownloadAndIndependentSandboxReadBack")
-                else:
+                elif operation == "upload":
                     expected = [("a-next-upload (2)", None), ("a-next-upload (2)/中文 sample.bin", upload),
                                 ("a-next-upload (2)/empty.bin", b""), ("a-next-upload (2)/空目录", None)]
                     report["upload"] = wait_entries(bundle, expected, "a-next-upload (2)")
@@ -113,6 +120,13 @@ def verify_next(device, build, documents, probe, original_pid):
                     wait_entries(documents, fixtures[1:], "a-next-upload")
                     report["checks"].extend(["uiFilesDirectoryUploadAndIndependentServerReadBack",
                                              "keepBothPreservesOriginal", "uploadSourcePreserved"])
+                else:
+                    if profile.exists() or service_command(probe, state, ["serve", "clients"]) != clients:
+                        raise RuntimeError("删除后本地资料或远端授权状态错误")
+                    if (documents / "bundle/中文 sample.bin").read_bytes() != payload:
+                        raise RuntimeError("删除资料改变了已下载文件")
+                    report["checks"].extend(["uiProfileListSelectAndValidate", "uiCancelThenDeleteProfile",
+                                             "downloadAndRemoteAuthorizationPreserved"])
             report["passed"] = True
             report["visualReviewPending"] = True
             return report

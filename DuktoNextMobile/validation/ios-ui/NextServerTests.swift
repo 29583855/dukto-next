@@ -188,7 +188,7 @@ final class MobileSendTests: XCTestCase {
 
     // 日期：2026-11-26；从真实标签栏与屏幕尺寸确定正文区域，避免点击底部状态区后误判产品。
     @MainActor
-    func serverSeek(_ app: XCUIApplication, _ element: XCUIElement) {
+    func serverSeek(_ app: XCUIApplication, _ element: XCUIElement, towardStart: Bool = false) {
         let tab = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label == %@", "连接与文件")).firstMatch
         XCTAssertTrue(tab.waitForExistence(timeout: 15))
@@ -196,7 +196,7 @@ final class MobileSendTests: XCTestCase {
         let bottom = app.frame.maxY - 130
         XCTAssertGreaterThan(bottom - top, 120)
         for attempt in 0..<16 {
-            var upward = true
+            var upward = !towardStart
             if element.exists && !element.frame.isEmpty {
                 if element.isHittable && element.frame.minY >= top && element.frame.maxY <= bottom {
                     return
@@ -264,9 +264,9 @@ final class MobileSendTests: XCTestCase {
         capture(app, "next-status")
     }
 
-    // 日期：2026-11-26；真实Files取消重开后导入临时配对文件，仅传入公开目标和证书摘要。
+    // 日期：2026-11-29；先逐键填写公开地址和指纹，完成后才开始短时配对文件的有效期。
     @MainActor
-    func testNextPairAndBrowse() throws {
+    func testPreparePairingForm() throws {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "org.duktonext.mobile")
         app.activate()
@@ -283,6 +283,17 @@ final class MobileSendTests: XCTestCase {
         pairing.tap()
         try serverEnter(app, "服务器 IP:端口（默认 4646）", "__NEXT_TARGET__")
         try serverEnter(app, "核对服务器 SHA-256 指纹", "__NEXT_FINGERPRINT__")
+    }
+
+    // 日期：2026-11-29；通过实际 Files 导入刚颁发的凭据，配对后用已保存资料执行浏览。
+    @MainActor
+    func testNextPairAndBrowse() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "org.duktonext.mobile")
+        app.activate()
+        defer { capture(app, "next-pair-browse-final") }
+        let pairing = app.descendants(matching: .any).matching(
+            NSPredicate(format: "label == %@", "首次连接：展开配对设置")).firstMatch
         for attempt in 0..<2 {
             serverChoose(app, "配对文件路径")
             waitForDocumentPicker(app)
@@ -298,7 +309,7 @@ final class MobileSendTests: XCTestCase {
         serverSeek(app, submit)
         submit.tap()
         serverStatus(app, "配对成功；客户端 UUID：")
-        serverSeek(app, pairing)
+        serverSeek(app, pairing, towardStart: true)
         pairing.tap()
         let browse = app.buttons["浏览"]
         serverSeek(app, browse)
@@ -350,6 +361,44 @@ final class MobileSendTests: XCTestCase {
         confirm.tap()
         waitForDocumentPickerClosed(app)
         serverStatus(app, "任务状态：completed")
+    }
+
+    // 日期：2026-11-29；选择真实列表项，验证已保存端点，取消后再确认删除。
+    @MainActor
+    func testManagePairedProfile() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "org.duktonext.mobile")
+        app.activate()
+        defer { capture(app, "next-profiles-final") }
+        let toggle = app.descendants(matching: .any).matching(
+            NSPredicate(format: "label == %@", "选择 / 管理已保存资料")).firstMatch
+        serverSeek(app, toggle, towardStart: true)
+        toggle.tap()
+        serverStatus(app, "本页已保存资料 1 项")
+        let row = app.buttons["default · 已配对\n__NEXT_TARGET__"]
+        serverSeek(app, row)
+        row.tap()
+        let target = app.textFields["新服务器 IP:端口"]
+        serverSeek(app, target)
+        XCTAssertEqual(target.value as? String, "__NEXT_TARGET__")
+        let save = app.buttons["验证新地址并保存"]
+        serverSeek(app, save)
+        save.tap()
+        serverStatus(app, "新地址通过原服务身份认证")
+        let remove = app.buttons["删除本机资料…"]
+        for action in ["Cancel", "OK"] {
+            serverSeek(app, remove)
+            remove.tap()
+            let button = app.buttons[action]
+            XCTAssertTrue(button.waitForExistence(timeout: 10) && button.isHittable)
+            button.tap()
+        }
+        serverStatus(app, "已删除本机资料")
+        XCTAssertFalse(remove.isEnabled)
+        let refresh = app.buttons["刷新首页"]
+        serverSeek(app, refresh, towardStart: true)
+        refresh.tap()
+        serverStatus(app, "本页已保存资料 0 项")
     }
 
 }

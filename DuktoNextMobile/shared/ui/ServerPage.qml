@@ -12,6 +12,20 @@ Rectangle {
 
     signal closeRequested()
 
+    Connections {
+        target: page.panel
+
+        // 日期：2026-11-29；只在所选资料已成功删除时退出编辑；取消和服务器错误仍保留当前表单。
+        function onChanged() {
+            var result = page.panel.outcome;
+            if (page.editingAlias && result.event === "profile-deleted" && result.profile === page.editingAlias) {
+                page.editingAlias = "";
+                editTarget.clear();
+                editPeerName.clear();
+            }
+        }
+    }
+
     // 日期：2026-11-26；IPv6回填使用方括号，别名仅代表本机资料，不替换服务端共享名。
     function profileTarget(item) {
         return (item.host.indexOf(":") >= 0 ? "[" + item.host + "]" : item.host) + ":" + item.port;
@@ -379,8 +393,10 @@ Rectangle {
                                 delegate: ItemDelegate {
                                     width: ListView.view.width
                                     height: 76
+                                    text: modelData.profile + (modelData.paired ? " · 已配对" : " · 待配对") + "\n" + page.profileTarget(modelData)
+                                    Accessible.name: text
                                     contentItem: Label {
-                                        text: modelData.profile + (modelData.paired ? " · 已配对" : " · 待配对") + "\n" + page.profileTarget(modelData)
+                                        text: parent.text
                                         textFormat: Text.PlainText
                                         wrapMode: Text.WrapAnywhere
                                         elide: Text.ElideRight

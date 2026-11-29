@@ -157,6 +157,50 @@ def wait_upload(root, fixtures):
         time.sleep(0.2)
 
 
+# 日期：2026-11-29；实际编辑备用端口、取消及确认删除，分别回读客户端资料、下载文件和远端授权。
+def verify_profile_management(output, probe, state, port, downloaded, payload):
+    paths = sandbox("find", "files", "-type", "f", "-name", "profile-default.json").splitlines()
+    if len(paths) != 1:
+        raise RuntimeError("找不到唯一已配对资料")
+    path = paths[0]
+    before = json.loads(sandbox("cat", path, binary=True))
+    clients = service_command(probe, state, ["serve", "clients"])["entries"]
+    alternate = adb("reverse", "tcp:0", "tcp:" + port).strip()
+    if not alternate.isdecimal() or alternate == port or not 0 < int(alternate) <= 65535:
+        raise RuntimeError("未获得独立的模拟器测试端口")
+    try:
+        tap_node(seek(output, "选择 / 管理已保存资料", upward=False))
+        wait_status(output, "本页已保存资料 1 项")
+        row = "default · 已配对\n127.0.0.1:" + port
+        tap_node(seek(output, row))
+        enter(output, "新服务器 IP:端口", "127.0.0.1:" + alternate)
+        tap_node(seek(output, "验证新地址并保存"))
+        wait_status(output, "新地址通过原服务身份认证")
+        fresh = json.loads(sandbox("cat", path, binary=True))
+        if fresh != dict(before, port=alternate):
+            raise RuntimeError("更新后资料与预期不符")
+        tap_node(seek(output, "刷新首页", upward=False))
+        wait_status(output, "本页已保存资料 1 项")
+        tap_node(seek(output, "default · 已配对\n127.0.0.1:" + alternate))
+        tap_node(seek(output, "删除本机资料…"))
+        click_label(output, "cancel-profile-delete", "Cancel")
+        if json.loads(sandbox("cat", path, binary=True)) != fresh:
+            raise RuntimeError("取消删除改变了资料")
+        tap_node(seek(output, "删除本机资料…"))
+        click_label(output, "confirm-profile-delete", "OK")
+        wait_status(output, "已删除本机资料")
+        tap_node(seek(output, "刷新首页", upward=False))
+        wait_status(output, "本页已保存资料 0 项")
+        if sandbox("find", "files", "-type", "f", "-name", "profile-default.json").strip():
+            raise RuntimeError("删除后仍存在原连接资料")
+        wait_for_file(downloaded, payload)
+        remaining = service_command(probe, state, ["serve", "clients"])["entries"]
+        if len(clients) != 1 or clients != remaining or remaining[0]["revoked"]:
+            raise RuntimeError("本机删除影响了服务器授权")
+    finally:
+        adb("reverse", "--remove", "tcp:" + alternate)
+
+
 # 日期：2026-11-26；ADB反向通道仅用于模拟器传输，明确不代表Wi-Fi、Server2012或真机验收。
 def verify_next(output, probe):
     output = Path(output) / "next-server"
@@ -263,6 +307,9 @@ def verify_next(output, probe):
             receipt["upload"] = [{"name": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
                                  for name, data in expected]
             receipt["checks"].extend(["uiSystemShareUploadAndIndependentServerReadBack", "keepBothPreservesOriginal"])
+            verify_profile_management(output, probe, state, port, downloaded, payload)
+            receipt["checks"].extend(["uiProfileListSelectUpdateAlternatePort", "uiCancelThenDeleteProfile",
+                                      "downloadAndRemoteAuthorizationPreserved"])
             if adb("shell", "pidof", "org.duktonext.mobile").strip() != original_pid:
                 raise RuntimeError("Next界面验收意外重启产品进程")
             receipt["passed"] = True
