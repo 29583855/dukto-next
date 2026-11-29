@@ -174,8 +174,9 @@ final class MobileSendTests: XCTestCase {
                 }
             }
             if navigated { continue }
-            let local = app.buttons["On My iPhone"]
-            if local.exists && local.isHittable {
+            // 日期：2026-11-29；实测浏览页将本机位置暴露为侧栏单元，等待切页后按标识定位。
+            let local = app.cells["DOC.sidebar.item.On My iPhone"]
+            if local.waitForExistence(timeout: 15) && local.isHittable {
                 local.tap()
                 continue
             }
