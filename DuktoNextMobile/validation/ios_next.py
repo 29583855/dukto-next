@@ -11,10 +11,9 @@ import subprocess
 import tempfile
 import time
 
-from PIL import Image, ImageStat
-
 from android_emulator import send_r6
 from android_next import service_command
+from ios_startup import capture_launch_evidence
 from ios_send import command
 from ios_storage import wait_entries
 from ios_simulator import run
@@ -144,7 +143,7 @@ def verify_next(device, build, documents, probe, original_pid):
         (build / "ios-next.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
 
-# 日期：2026-11-26；在独立模拟器安装生产源码应用，只运行Next新增流程并保留原始失败现场。
+# 日期：2026-11-29；在独立模拟器安装生产源码应用，记录启动证据后验收Next界面流程并保留失败现场。
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", required=True, type=Path)
@@ -189,21 +188,10 @@ def main():
         (build / "ios-next-launch.txt").write_text(launch + "\n", "utf-8")
         pid = int(launch.rsplit(":", 1)[1].strip())
         receipt["pid"] = pid
-        time.sleep(20)
-        run("kill", "-0", pid)
-        log_file.flush()
-        log = (build / "ios-next-runtime.log").read_text("utf-8", errors="replace")
-        for marker in ["MobileStartup qml-ready", "MobileStartup event-loop-start"]:
-            if marker not in log:
-                raise RuntimeError("缺少完整Qt启动证据: " + marker)
-        run("xcrun", "simctl", "io", device, "screenshot", build / "ios-next-startup.png")
-        image = Image.open(build / "ios-next-startup.png").convert("RGB")
-        width, height = image.size
-        deviations = ImageStat.Stat(image.crop((0, height // 10, width, height * 9 // 10)).resize((160, 160))).stddev
-        receipt.update(frameStddev=deviations, screenshotSize=[width, height])
-        if max(deviations) < 8:
-            raise RuntimeError("完整Qt应用首屏接近空白")
-        receipt["steps"].append("qmlEventLoopAliveAndNonBlankFrame")
+        receipt["startupEvidence"] = capture_launch_evidence(
+            run, device, pid, log_file,
+            build / "ios-next-runtime.log", build / "ios-next-startup.png")
+        receipt["steps"].append("applicationPidAlive20SecondsAndNonBlankUi")
         container = Path(run("xcrun", "simctl", "get_app_container", device, info["CFBundleIdentifier"], "data"))
         receipt["nextServer"] = verify_next(device, build, container / "Documents", probe, pid)
         receipt["steps"].append("productionUiNextPairBrowseDownloadDirectoryUploadAndReadBack")

@@ -2,7 +2,7 @@ name: Mobile complete iOS Next server UI validation
 on:
   push:
     branches: [codex/mobile-platforms]
-    paths: ['DuktoNextMobile/shared/**', 'DuktoNextMobile/app/**', 'DuktoNextMobile/tools/**', 'DuktoNextMobile/CMakeLists.txt', 'DuktoNextMobile/validation/ios_next.py', 'DuktoNextMobile/validation/ios-ui/NextServerTests.swift', '.github/workflows/mobile-ios-next.yml']
+    paths: ['DuktoNextMobile/shared/**', 'DuktoNextMobile/app/**', 'DuktoNextMobile/tools/**', 'DuktoNextMobile/CMakeLists.txt', 'DuktoNextMobile/validation/ios_next.py', 'DuktoNextMobile/validation/ios-ui/NextServerTests.swift', 'DuktoNextMobile/validation/ios_startup.py', 'DuktoNextMobile/validation/ios_startup_tests.py', '.github/workflows/mobile-ios-next.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,9 @@ jobs:
           uname -m >> DuktoNextMobile/build-ios-simulator/toolchain.txt
           python -m pip install Pillow==11.3.0
           gem install --user-install xcodeproj --version 1.27.0 --no-document
+      - name: Test iOS startup evidence gate
+        working-directory: DuktoNextMobile/validation
+        run: python -m unittest ios_startup_tests -v
       - uses: actions/cache/restore@v4
         id: simulator-cache
         with:

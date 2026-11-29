@@ -2,7 +2,7 @@ name: Mobile complete Qt iOS simulator validation
 on:
   push:
     branches: [codex/mobile-platforms]
-    paths: ['DuktoNextMobile/validation/build_ios_simulator.py', 'DuktoNextMobile/validation/ios_simulator.py', 'DuktoNextMobile/validation/ios_send.py', 'DuktoNextMobile/validation/ios_storage.py', 'DuktoNextMobile/validation/ios-ui/**', '.github/workflows/mobile-ios-simulator.yml']
+    paths: ['DuktoNextMobile/validation/build_ios_simulator.py', 'DuktoNextMobile/validation/ios_simulator.py', 'DuktoNextMobile/validation/ios_send.py', 'DuktoNextMobile/validation/ios_storage.py', 'DuktoNextMobile/validation/ios-ui/**', 'DuktoNextMobile/validation/ios_startup.py', 'DuktoNextMobile/validation/ios_startup_tests.py', '.github/workflows/mobile-ios-simulator.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,9 @@ jobs:
           uname -m >> DuktoNextMobile/build-ios-simulator/toolchain.txt
           python -m pip install Pillow==11.3.0
           gem install --user-install xcodeproj --version 1.27.0 --no-document
+      - name: Test iOS startup evidence gate
+        working-directory: DuktoNextMobile/validation
+        run: python -m unittest ios_startup_tests -v
       - uses: actions/cache/restore@v4
         id: simulator-cache
         with:

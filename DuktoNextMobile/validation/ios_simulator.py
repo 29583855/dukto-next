@@ -9,8 +9,8 @@ import shutil
 import subprocess
 import time
 import uuid
-from PIL import Image, ImageStat
 from android_emulator import send_r6
+from ios_startup import capture_launch_evidence
 from ios_send import verify_directory_send, verify_file_send, verify_text_send
 from ios_storage import verify_storage
 
@@ -59,7 +59,7 @@ def receive_batches(documents):
             "transport": "macOS host TCP4644 to installed complete iOS simulator app"}
 
 
-# 日期：2026-11-25；完整应用验收与UIKit替身测试分开，失败截图日志和收据始终保留。
+# 日期：2026-11-29；完整应用启动采证后继续真实功能验收，失败截图、日志和收据始终保留。
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", required=True, type=Path)
@@ -104,23 +104,9 @@ def main():
         (build / "launch.txt").write_text(launch + "\n", "utf-8")
         pid = int(launch.rsplit(":", 1)[1].strip())
         receipt["pid"] = pid
-        time.sleep(20)
-        run("kill", "-0", str(pid))
-        log_file.flush()
-        log = (build / "runtime.log").read_text("utf-8", errors="replace")
-        for marker in ["MobileStartup qml-ready", "MobileStartup event-loop-start"]:
-            if marker not in log:
-                raise RuntimeError("缺少完整Qt启动证据: " + marker)
-        receipt["steps"].append("qmlAndEventLoopAlive20Seconds")
-        run("xcrun", "simctl", "io", device, "screenshot", build / "startup.png")
-        image = Image.open(build / "startup.png").convert("RGB")
-        width, height = image.size
-        deviations = ImageStat.Stat(image.crop((0, height // 10, width, height * 9 // 10)).resize((160, 160))).stddev
-        receipt["frameStddev"] = deviations
-        receipt["screenshotSize"] = [width, height]
-        if max(deviations) < 8:
-            raise RuntimeError("完整Qt应用首屏接近空白")
-        receipt["steps"].append("nonBlankFrame")
+        receipt["startupEvidence"] = capture_launch_evidence(
+            run, device, pid, log_file, build / "runtime.log", build / "startup.png")
+        receipt["steps"].append("applicationPidAlive20SecondsAndNonBlankUi")
         container = Path(run("xcrun", "simctl", "get_app_container", device, info["CFBundleIdentifier"], "data"))
         receipt["r6Receive"] = receive_batches(container / "Documents")
         receipt["steps"].append("productionReceiver32BatchesAndDiskHash")
