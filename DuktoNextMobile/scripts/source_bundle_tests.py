@@ -106,15 +106,17 @@ class SourceBundleTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     verify(bad)
 
+    # 日期：2026-11-29；只替换读取用映射，避免 Windows 环境恢复丢失 Git 的空值配置。
     # 日期：2026-11-25；生产提取入口在本地源码模式成功提取，任何网络请求均视为测试失败。
     def test_dependency_extract_without_network(self):
         work = self.root / "extract"
         work.mkdir()
-        with patch.dict(os.environ, {"DUKTO_SOURCE_ARCHIVES": str(self.cache)}), \
+        with patch("build_dependencies.os.environ", dict(os.environ, DUKTO_SOURCE_ARCHIVES=str(self.cache))), \
                 patch("urllib.request.urlopen", side_effect=AssertionError("unexpected network")):
             extracted = extract(self.entry, work)
         self.assertEqual((extracted / "说明.txt").read_bytes(), "原始依赖\n".encode("utf-8"))
 
+    # 日期：2026-11-29；隔离源码目录映射而不重写父进程环境，保留 Windows Git 配置空值。
     # 日期：2026-11-25；本地源码缺失或摘要错误立即失败，不允许隐式回退网络或提取损坏归档。
     def test_dependency_missing_or_corrupt_refused(self):
         for kind in ("missing", "corrupt"):
@@ -125,7 +127,7 @@ class SourceBundleTests(unittest.TestCase):
                     (cache / self.archive.name).write_bytes(b"damaged")
                 work = self.root / (kind + "-work")
                 work.mkdir()
-                with patch.dict(os.environ, {"DUKTO_SOURCE_ARCHIVES": str(cache)}), \
+                with patch("build_dependencies.os.environ", dict(os.environ, DUKTO_SOURCE_ARCHIVES=str(cache))), \
                         patch("urllib.request.urlopen", side_effect=AssertionError("unexpected network")):
                     with self.assertRaises(ValueError):
                         extract(self.entry, work)

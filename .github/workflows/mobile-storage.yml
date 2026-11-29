@@ -15,6 +15,9 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y qtbase5-dev ninja-build
       - name: Test package inspection boundaries
         run: python -m unittest discover -s DuktoNextMobile/scripts -p '*_tests.py' -v
+      # 日期：2026-11-29；启动截图门禁回归与 macOS 使用相同的固定 Pillow 依赖。
+      - name: Install screenshot validation dependency
+        run: python -m pip install Pillow==11.3.0
       - name: Test independent wire validation boundaries
         run: python -m unittest discover -s DuktoNextMobile/validation -p '*_tests.py' -v
       - name: Compile and exercise import transactions
