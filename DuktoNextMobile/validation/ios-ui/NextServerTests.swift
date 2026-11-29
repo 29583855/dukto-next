@@ -147,6 +147,16 @@ final class MobileSendTests: XCTestCase {
     // 日期：2026-11-26；复用已验的真实系统控件操作，缺失或不可点击立即失败。
     @MainActor
     func openApplicationDocuments(_ app: XCUIApplication, _ required: String) {
+        // 日期：2026-11-29；新安装后 Files 可停在空的最近项目，先切换系统标签再查找本机位置。
+        let tabs = app.tabBars["DOC.browsingModeTabBar"]
+        let recent = tabs.buttons["Recents"]
+        if recent.exists && recent.isSelected {
+            let browse = tabs.buttons["Browse"]
+            XCTAssertTrue(browse.isHittable)
+            browse.tap()
+            expectation(for: NSPredicate { _, _ in browse.isSelected }, evaluatedWith: browse)
+            waitForExpectations(timeout: 15)
+        }
         for _ in 0..<5 {
             if documentCell(app, required).exists { return }
             let application = documentCell(app, "Dukto Next")
