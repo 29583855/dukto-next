@@ -205,7 +205,8 @@ final class MobileSendTests: XCTestCase {
                 upward = element.frame.minY >= top
             }
             if attempt == 15 { break }
-            let x = app.frame.minX + app.frame.width * 0.75
+            // 日期：2026-11-30；正文列表会截获拖动，沿16点内容边距内的空白滚动外层。
+            let x = app.frame.minX + 8
             let high = top + 40
             let low = bottom - 30
             let origin = app.coordinate(withNormalizedOffset: .zero).withOffset(
