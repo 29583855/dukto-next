@@ -1,5 +1,7 @@
 # Dukto Next Mobile
 
+2026-11-30 GitHub上传完成：开发预发布`mobile-dev-20261130-fa2bd5e2`已公开，构建源码精确绑定`fa2bd5e2a205270fa9e96a1049005cc38d84b4d7`。Android arm64调试APK、iOS arm64未签名设备归档、许可证与构建记录ZIP、完整源码、验包JSON、发布说明、SHA256清单共七件附件，远端大小和SHA256均与本地相符；两个应用包及校验清单另经匿名下载回读核对。iOS归档需Apple团队及描述文件签名后安装，不是可直接安装的IPA。此项仅完成开发包GitHub上传；真机及正式签名、分发资格仍未完成，deliveryComplete=false、releaseQualified=false。发布收据：`DuktoNextMobile/evidence/github-preview-fa2bd5e2.json`；页面：https://github.com/29583855/dukto-next/releases/tag/mobile-dev-20261130-fa2bd5e2 。
+
 2026-11-26 更新：独立移动项目及两平台主要能力已编码，142612c4完整源码交付包在Android/iOS无编译依赖缓存重建并验包；相同摘要的Android原始APK通过完整系统UI。最新完整Qt iOS验收9333dc8f/run45730626300整轮通过：32批接收、文字/文件/目录发送、系统Files文件/目录导入与导出；四项存储操作均取消重开、内容回读及源保留。405份CI原始文件、作业日志与两张人工复核联系表共408份文件登记于ios-complete-9333dc8f.json。d868/run45728369278仅完成导入，文件导出导航失败、目录导出未执行，其1293份历史证据继续保留。9333六项回归首次五项通过、一项UIKit18.6启动超时；仅失败项单次重跑已通过，其余五项沿用首次结果，见regression-9333dc8f-attempt2.json；首次失败收据不覆盖。mobile-dev-20261126-142612c4六件开发附件保持固定快照。真机、正式签名、长时及完整跨设备互通仍未完成。
 
 创建/更新日期：2026-11-26。独立Android与iOS/iPadOS项目，C++14。目标Android10+ arm64和iOS/iPadOS15+ arm64，最低系统与真实手机功能尚待验收。
