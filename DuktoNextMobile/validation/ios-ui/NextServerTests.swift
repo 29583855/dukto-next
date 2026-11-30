@@ -435,7 +435,15 @@ final class MobileSendTests: XCTestCase {
         XCTAssertTrue(confirm.waitForExistence(timeout: 10) && confirm.isHittable)
         confirm.tap()
         serverStatus(app, "已删除本机资料")
-        XCTAssertFalse(remove.isEnabled)
+        // 日期：2026-11-30；Qt iOS禁用按钮仍报告isEnabled，改验编辑清空和真实触摸无删除入口。
+        let unselected = app.staticTexts["请选择一份资料后修改或删除"]
+        XCTAssertTrue(unselected.waitForExistence(timeout: 10))
+        XCTAssertEqual(app.textFields["新服务器 IP:端口"].value as? String, "")
+        XCTAssertEqual(app.textFields["证书中的服务器名（原资料默认值）"].value as? String, "")
+        remove.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertFalse(confirm.waitForExistence(timeout: 3), "未选择资料时仍可重新打开删除确认框")
+        XCTAssertFalse(app.buttons["Cancel"].exists)
+        capture(app, "next-profile-deleted-unselected")
         let refresh = app.buttons["刷新首页"]
         serverSeek(app, refresh, towardStart: true)
         refresh.tap()
