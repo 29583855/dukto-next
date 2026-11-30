@@ -1,0 +1,1923 @@
+{
+  "date": "2026-11-30",
+  "sourceCommit": "2fb185bf79f716e9057d20343a492920c4f6d663",
+  "runId": 46329630731,
+  "runAttempt": 1,
+  "conclusion": "success",
+  "passed": true,
+  "deviceTest": false,
+  "jobConclusions": [
+    {
+      "id": 141556206450,
+      "name": "complete-app",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15337199817,
+      "name": "mobile-complete-ios-next-46329630731",
+      "bytes": 12894455,
+      "sha256": "9d4ce627eeea6cd0d924aea5c3a1185eace6d4440232670157b01c72a3539243"
+    }
+  ],
+  "downloadedZipDigestsVerified": true,
+  "rawEvidenceDirectory": "DuktoNextMobile/release/development/test-evidence/ios-next-2fb185bf",
+  "reports": [
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-complete-app.json",
+      "data": {
+        "passed": true,
+        "deviceTest": false,
+        "completeQtApp": true,
+        "shareExtensionTest": false,
+        "signedForDistribution": false,
+        "sourceCommit": "2fb185bf79f716e9057d20343a492920c4f6d663",
+        "binarySha256": "675642b0ee8bd5c62b34895f11dfbc358b9cab2fef7a2c9332e4cb0bb82f7a6a",
+        "steps": [
+          "installCompleteProductionSourceApp",
+          "applicationPidAlive20SecondsAndNonBlankUi",
+          "productionUiNextPairBrowseDownloadDirectoryUploadAndReadBack"
+        ],
+        "sdkVersion": "18.5",
+        "requestedRuntimeMajor": 18,
+        "device": "7FC194CD-DF76-449B-937A-1FDADFB7EB0F",
+        "runtime": "iOS 18.6",
+        "pid": 7503,
+        "startupEvidence": {
+          "applicationPidAliveAfterSeconds": 20,
+          "nonBlankScreenshot": true,
+          "screenshotSize": [
+            1179,
+            2556
+          ],
+          "frameStddev": [
+            33.3691417198017,
+            31.335810415532407,
+            36.204168640209296
+          ],
+          "startupLogMarkersObserved": {
+            "MobileStartup qml-ready": false,
+            "MobileStartup event-loop-start": false
+          }
+        },
+        "nextServer": {
+          "passed": true,
+          "deviceTest": false,
+          "wifiDiscoveryTest": false,
+          "realUiActions": true,
+          "systemDocumentPicker": true,
+          "transport": "iOS simulator TCP to independent macOS Next TLS service",
+          "processRestarts": 0,
+          "sendRetries": 0,
+          "checks": [
+            "uiEndpointAndFingerprintEnteredBeforeIssuingCredential",
+            "uiPairWithPinnedFingerprint",
+            "uiAuthenticatedBrowse",
+            "uiDownloadAndIndependentSandboxReadBack",
+            "uiFilesDirectoryUploadAndIndependentServerReadBack",
+            "keepBothPreservesOriginal",
+            "uploadSourcePreserved",
+            "uiProfileListSelectAndMigrateToDifferentPort",
+            "uiCancelDeletionPreservesExactProfileBytes",
+            "uiConfirmedDeletionRemovesLocalProfile",
+            "downloadAndRemoteAuthorizationPreserved"
+          ],
+          "download": [
+            {
+              "path": "bundle",
+              "directory": true,
+              "bytes": null,
+              "sha256": null
+            },
+            {
+              "path": "bundle/中文 sample.bin",
+              "directory": false,
+              "bytes": 65822,
+              "sha256": "0f54b570598a55c6e19947454ef99f193381c8c8c56028e2bdc2df430ec3a14d"
+            },
+            {
+              "path": "bundle/empty.bin",
+              "directory": false,
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "bundle/空目录",
+              "directory": true,
+              "bytes": null,
+              "sha256": null
+            },
+            {
+              "path": "bundle/a-next-upload",
+              "directory": true,
+              "bytes": null,
+              "sha256": null
+            },
+            {
+              "path": "bundle/a-next-upload/keep-original.bin",
+              "directory": false,
+              "bytes": 24,
+              "sha256": "fd6c9c5bed4c6415390d94b13b469b1edfd15efc81387f6f77d7d859291d7bcb"
+            }
+          ],
+          "upload": [
+            {
+              "path": "a-next-upload (2)",
+              "directory": true,
+              "bytes": null,
+              "sha256": null
+            },
+            {
+              "path": "a-next-upload (2)/中文 sample.bin",
+              "directory": false,
+              "bytes": 66331,
+              "sha256": "a9e078dbf01dec60f2846373d336be96301e2969a73e2fecd767d0df6f0d6421"
+            },
+            {
+              "path": "a-next-upload (2)/empty.bin",
+              "directory": false,
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "a-next-upload (2)/空目录",
+              "directory": true,
+              "bytes": null,
+              "sha256": null
+            }
+          ],
+          "profileMigration": {
+            "originalPort": "50526",
+            "newPort": "50527",
+            "originalEndpointStopped": true,
+            "changedFields": [
+              "port"
+            ],
+            "identityAndCredentialPreserved": true,
+            "independentProfileReadback": true
+          },
+          "visualReviewPending": true
+        },
+        "visualReviewPending": true
+      }
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next.json",
+      "data": {
+        "passed": true,
+        "deviceTest": false,
+        "wifiDiscoveryTest": false,
+        "realUiActions": true,
+        "systemDocumentPicker": true,
+        "transport": "iOS simulator TCP to independent macOS Next TLS service",
+        "processRestarts": 0,
+        "sendRetries": 0,
+        "checks": [
+          "uiEndpointAndFingerprintEnteredBeforeIssuingCredential",
+          "uiPairWithPinnedFingerprint",
+          "uiAuthenticatedBrowse",
+          "uiDownloadAndIndependentSandboxReadBack",
+          "uiFilesDirectoryUploadAndIndependentServerReadBack",
+          "keepBothPreservesOriginal",
+          "uploadSourcePreserved",
+          "uiProfileListSelectAndMigrateToDifferentPort",
+          "uiCancelDeletionPreservesExactProfileBytes",
+          "uiConfirmedDeletionRemovesLocalProfile",
+          "downloadAndRemoteAuthorizationPreserved"
+        ],
+        "download": [
+          {
+            "path": "bundle",
+            "directory": true,
+            "bytes": null,
+            "sha256": null
+          },
+          {
+            "path": "bundle/中文 sample.bin",
+            "directory": false,
+            "bytes": 65822,
+            "sha256": "0f54b570598a55c6e19947454ef99f193381c8c8c56028e2bdc2df430ec3a14d"
+          },
+          {
+            "path": "bundle/empty.bin",
+            "directory": false,
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "bundle/空目录",
+            "directory": true,
+            "bytes": null,
+            "sha256": null
+          },
+          {
+            "path": "bundle/a-next-upload",
+            "directory": true,
+            "bytes": null,
+            "sha256": null
+          },
+          {
+            "path": "bundle/a-next-upload/keep-original.bin",
+            "directory": false,
+            "bytes": 24,
+            "sha256": "fd6c9c5bed4c6415390d94b13b469b1edfd15efc81387f6f77d7d859291d7bcb"
+          }
+        ],
+        "upload": [
+          {
+            "path": "a-next-upload (2)",
+            "directory": true,
+            "bytes": null,
+            "sha256": null
+          },
+          {
+            "path": "a-next-upload (2)/中文 sample.bin",
+            "directory": false,
+            "bytes": 66331,
+            "sha256": "a9e078dbf01dec60f2846373d336be96301e2969a73e2fecd767d0df6f0d6421"
+          },
+          {
+            "path": "a-next-upload (2)/empty.bin",
+            "directory": false,
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "a-next-upload (2)/空目录",
+            "directory": true,
+            "bytes": null,
+            "sha256": null
+          }
+        ],
+        "profileMigration": {
+          "originalPort": "50526",
+          "newPort": "50527",
+          "originalEndpointStopped": true,
+          "changedFields": [
+            "port"
+          ],
+          "identityAndCredentialPreserved": true,
+          "independentProfileReadback": true
+        },
+        "visualReviewPending": true
+      }
+    }
+  ],
+  "limits": [
+    "CI主机与模拟器证据不代替手机真机、Wi-Fi、长时或正式签名"
+  ],
+  "files": [
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/application-path.txt",
+      "bytes": 106,
+      "sha256": "66d8e4f6faaff7aa7efb834ba6164f6c0debfd977d247c9bb3b30e59da5f1443"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/application.log",
+      "bytes": 191390,
+      "sha256": "03ccd24f5d3f65e882d8eafe701ff9dc08310c8b824fdd699edcb92a29143855"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-complete-app.json",
+      "bytes": 3818,
+      "sha256": "5a69263e65c30e85d66cb75d103923855f3115bef9a84bbe4e43bb2f772784e6"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~58iTdJKk8jtP40lt7WwRQl1LFQFKviJZKyXVL0vSijs2LyH-ITmQstT9x-uQEx4dT3lT_iip8ak-GVGL1y64wA==",
+      "bytes": 277,
+      "sha256": "52c615ea1e5317027e02e765616ddc97dc13d89a2752c6decf3dd57f9cec7725"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~678H24WBrrg-QMz3s1WwMxklp_DgcOSdVDYIDfR-yuw-RFtG5H9vF3R5jysYSWMo-CzXFyGMEfFZ0pE94euy8w==",
+      "bytes": 172219,
+      "sha256": "47d9416d3d69a342b4ce93c548e84c8275dda0d654627431d1fd6481ec8582f0"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~A_D-wjLUDaXCFe-QmMCpb1E34393wJigdU6l0QcP8RNGzzmI8jIXTHRWoz5aDyWPtDqFxSHYzXIcuOtWB84ELQ==",
+      "bytes": 2016,
+      "sha256": "dacc65d0f05c8626dd223aae7c70a3d7b2d061022ccb8aaf02ccf36f017bd8ef"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~Bo_sgOWBrz6ZwdNSoyOef2ILsZfNeu9xLY9HxsPlidQQrViyo8pnlenkqooJpib0xk9blDX8T9pnxQBWi9JwWg==",
+      "bytes": 9941,
+      "sha256": "384bc4838f171d51c5e48dbff79aa9a9eea7c9fb77f26d3eb7440bb744d4d50e"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~DQvHWIjFT_QhJi6fbCLi-IMD-e7Tp6C121a6IsmH1r2K4Tuv-9bxPI7zFKRtfMJ1YeI3EvKt9aKmAlcp9waPNA==",
+      "bytes": 16312,
+      "sha256": "7c4ac5975a92ea372f86d118c9b271187bb873a8d4b5d717cd32d61fbdb5c5e5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~E4U25o8At4rR-s36rZJsE6U67peNXDUPgemv3yJGsh6gu2PibO3vMRvwDSwCgawU51RacgI5EaZui0Z084UTcg==",
+      "bytes": 324,
+      "sha256": "0956e3da3223c33f487eed3728adbe0a218ee8360966827061a1086d23b90e85"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~fY-6Czfy8lhdYWleWfQrvxjYAN4-Ukst5LkHlfCrSo20nB3Igr3KcC3HmlbjyRUIl_nNZyn6XSAUHZjdWV4QSA==",
+      "bytes": 770,
+      "sha256": "02ad806692aad45f5cb6b293c67ca2db1d7dd849daeaca3c032a9ff7fff6de56"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~IHlnBPLQitT9mq_pOywCJsm_Q61T5582CZpDFf-SJxERaGVepqyMaAcjafaArMQkbAmB4Al1nRpdCQe9q8_f9w==",
+      "bytes": 109,
+      "sha256": "2b775d61172221a9c7944e5a87ea76f2bf524d9d1b80f2bc253ea67470c979f5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~JFMX9ml94a-6CabuZl_Q4zX6HZnGo9g9dgNk9x8YxCLcQD5eINIQ0WxrZdl9_czIgGDY-3VHwe-11ZW6Da5Riw==",
+      "bytes": 38,
+      "sha256": "c6734c8f2e683db7e43e46b1d0c7df5b7da705bb15c83ff1b119482849034e55"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~ncksEFjdQjiAgdeI-5zXSVkwO5hH2cd2UESoijR8ogaFKf_lEP1HsM4dWgzG2dMZv3_deW5IReSkH8PkfHf8Ow==",
+      "bytes": 117,
+      "sha256": "c0234a9a61ca985c328526d392b4b585427fcc124e638585a156d961e5b6683d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~P8au7tX9DmkAjoRdz5_yQ1MtRngInyNBCrEiLfatb8Dek_kMak2-FqeGWVyuTNnZm1FzH37YCqFYPLgGOD8TIg==",
+      "bytes": 7168,
+      "sha256": "fc9259ee073bfba8747948c5f0fa889a2c986bcee7258c19aeaa9497d67b5f4f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~p9TzfFFN9p0G2P2kjmCByKSH73nQ4GgYfUoMlEHRKHr_KCdko9TnQrly6Xo8W-8aoYB2dWpsJk-y9gfn0qBRFg==",
+      "bytes": 170077,
+      "sha256": "6c20c3ec7626294b4e2d88edee8f1c67aaf783a0c8a4a7d22fbeb18ad260b52d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~qZBO9LBvKrnOcPTLwxesrVQSwLvbva-9IcdkfrEsYCSQJGxRgaS0i4MS2THtPg24syC3bO1rpIgz_jKqeACRoQ==",
+      "bytes": 1589,
+      "sha256": "8f632a962dfa73621e413f1048d343d9958fff720309042bbd3f3d78357d9bae"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~TPgktLgAaruAYRxq-G-py6zmY1uRuQZDPEncInRPVaxnF1-RP3BRgXP5IozPUEMJzYFy4YUVyB5hR2hcl6xuQw==",
+      "bytes": 2880,
+      "sha256": "08a93ace78c850ed210523d6feeaf97aea9319d281d008746fc6086b2954603e"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~uGiLXOKiO3Eh8ND0McKy8rXVtUr4W49C-y6SpAIEoXHDGsFmQaZLFDqqjr_o9MrUca687HQYiY_XmtGPjgOrEQ==",
+      "bytes": 777,
+      "sha256": "1ec036c295c315824d47aad16fced15d17cd5850dbdbbf2801dcba0b210c5704"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~WyRfjxhGHsq5ZZGUAmlwHuKa33pq5D4xyJ28aGzLloliNkoT5j8dRKtYVhuLoxLdEgxY35XHb3WexW5E6PBLuQ==",
+      "bytes": 2019,
+      "sha256": "77acbc97998a48bb9853de835fa5a45668558d3b3c8cf296f6ed8410fb81bc6f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~xpkGAMm3Ko8lRlNJbZNw64FLPjQ6V8WJBn8W4M_nr693MmZm1fKSIsvGcyMyuhtsx5pVS3U0Wxmcxi-3k8vsXQ==",
+      "bytes": 206,
+      "sha256": "a76f0b24bac7595efa3ac8ada8a086d5b735f5a55f84c2e68f87c8a26cf480a6"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/data.0~zaC1-qRGry1Y19uDdKtN__Jq5v24T3ewpsLiamUcpTJ-Hn-vo9xPPvE2fpLUimT6sAT-qSyv3UtmhzwnZ8V79A==",
+      "bytes": 197564,
+      "sha256": "abcb1ca1aae7311576036d04dfbd8f411c65e51f649e7b478b0ebfc4795a3201"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~58iTdJKk8jtP40lt7WwRQl1LFQFKviJZKyXVL0vSijs2LyH-ITmQstT9x-uQEx4dT3lT_iip8ak-GVGL1y64wA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~678H24WBrrg-QMz3s1WwMxklp_DgcOSdVDYIDfR-yuw-RFtG5H9vF3R5jysYSWMo-CzXFyGMEfFZ0pE94euy8w==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~A_D-wjLUDaXCFe-QmMCpb1E34393wJigdU6l0QcP8RNGzzmI8jIXTHRWoz5aDyWPtDqFxSHYzXIcuOtWB84ELQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~Bo_sgOWBrz6ZwdNSoyOef2ILsZfNeu9xLY9HxsPlidQQrViyo8pnlenkqooJpib0xk9blDX8T9pnxQBWi9JwWg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~DQvHWIjFT_QhJi6fbCLi-IMD-e7Tp6C121a6IsmH1r2K4Tuv-9bxPI7zFKRtfMJ1YeI3EvKt9aKmAlcp9waPNA==",
+      "bytes": 331,
+      "sha256": "e13c14dc39891d14b20dda22b25a373dc3d6703c946fecffb97b6a7bd64e95b8"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~E4U25o8At4rR-s36rZJsE6U67peNXDUPgemv3yJGsh6gu2PibO3vMRvwDSwCgawU51RacgI5EaZui0Z084UTcg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~fY-6Czfy8lhdYWleWfQrvxjYAN4-Ukst5LkHlfCrSo20nB3Igr3KcC3HmlbjyRUIl_nNZyn6XSAUHZjdWV4QSA==",
+      "bytes": 67,
+      "sha256": "5a7843066fd1757a19ae5d953665a3eba269cc1137355f7df44a3f48589bf0f8"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~IHlnBPLQitT9mq_pOywCJsm_Q61T5582CZpDFf-SJxERaGVepqyMaAcjafaArMQkbAmB4Al1nRpdCQe9q8_f9w==",
+      "bytes": 133,
+      "sha256": "652fd0c4051a6a11a06b9e78d979fc1e86d1a4e8aa897ba2cf9e53276020ec59"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~JFMX9ml94a-6CabuZl_Q4zX6HZnGo9g9dgNk9x8YxCLcQD5eINIQ0WxrZdl9_czIgGDY-3VHwe-11ZW6Da5Riw==",
+      "bytes": 67,
+      "sha256": "86dbd078cc717f75bd84d814ea765f2fe266b09792413aa9ba26d7ad5c172076"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~ncksEFjdQjiAgdeI-5zXSVkwO5hH2cd2UESoijR8ogaFKf_lEP1HsM4dWgzG2dMZv3_deW5IReSkH8PkfHf8Ow==",
+      "bytes": 133,
+      "sha256": "fad422bd498cfddc7cb0c5ed22c85c44c8c6a600afa489599a6470ad5f4b26a9"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~P8au7tX9DmkAjoRdz5_yQ1MtRngInyNBCrEiLfatb8Dek_kMak2-FqeGWVyuTNnZm1FzH37YCqFYPLgGOD8TIg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~p9TzfFFN9p0G2P2kjmCByKSH73nQ4GgYfUoMlEHRKHr_KCdko9TnQrly6Xo8W-8aoYB2dWpsJk-y9gfn0qBRFg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~qZBO9LBvKrnOcPTLwxesrVQSwLvbva-9IcdkfrEsYCSQJGxRgaS0i4MS2THtPg24syC3bO1rpIgz_jKqeACRoQ==",
+      "bytes": 265,
+      "sha256": "06eae498c96c682ae948ea4c18ce90a3048d9fadcee3d7109e77b12cc659018a"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~TPgktLgAaruAYRxq-G-py6zmY1uRuQZDPEncInRPVaxnF1-RP3BRgXP5IozPUEMJzYFy4YUVyB5hR2hcl6xuQw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~uGiLXOKiO3Eh8ND0McKy8rXVtUr4W49C-y6SpAIEoXHDGsFmQaZLFDqqjr_o9MrUca687HQYiY_XmtGPjgOrEQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~WyRfjxhGHsq5ZZGUAmlwHuKa33pq5D4xyJ28aGzLloliNkoT5j8dRKtYVhuLoxLdEgxY35XHb3WexW5E6PBLuQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~xpkGAMm3Ko8lRlNJbZNw64FLPjQ6V8WJBn8W4M_nr693MmZm1fKSIsvGcyMyuhtsx5pVS3U0Wxmcxi-3k8vsXQ==",
+      "bytes": 199,
+      "sha256": "89331c1866d744fbd131b1176eec7a0d67df723de83961da62653fceaef014ec"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Data/refs.0~zaC1-qRGry1Y19uDdKtN__Jq5v24T3ewpsLiamUcpTJ-Hn-vo9xPPvE2fpLUimT6sAT-qSyv3UtmhzwnZ8V79A==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-download.xcresult/Info.plist",
+      "bytes": 715,
+      "sha256": "658b45b9187b9afa8140287b1435417f013f4e8f19a713a7b03029900c2e2bca"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-final.png",
+      "bytes": 329393,
+      "sha256": "1b126fe144e4224ce8fde74377ee074cd83418ee5efeef78f369ac7966a12e24"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-launch.txt",
+      "bytes": 27,
+      "sha256": "285cb8e3dfa714f5424c0ab534e82de01ec929793b73043fe66f840b35aff6db"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~-GGJ7DaTQyACdEVg_B0KaxhGqSfhS1hO42PcTF63X8mPX5NKCMZ7okRf-CJxxG2hEhs-phSBw9_0GboMMkV24g==",
+      "bytes": 163389,
+      "sha256": "cf54c7f8ed88e5d980d5e27b9c6cb6a50b018849b303d67e3fc4a66c60a2f8e4"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~-zVH_azZHgwWMcRi3vZsHjTIMPGZur1fZwJzKt2QMasroG0Fg4B7r3GyYOpolhSoD7Rw_iE9nlqSVuB8wPWnqw==",
+      "bytes": 109,
+      "sha256": "32359fd40ec9b60c754d37b34646e767b24a0529e3cf3b4b77cc91af20b00ce4"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~12S0VA4j6ppPjALXoBq47MBlsbvJmlk1OS5EgSbqrcAO8XnDNZcf16GKZS2wxjzeqr1n9oAsfhe_O7sQ9H-XGA==",
+      "bytes": 2274,
+      "sha256": "6fd6fa385deec1f89c5de6101d567a38b9f7960751ed947b5c4ca9f9ab1fd874"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~8hwgJ4dtSH80puTt42L0c_CWEUhY99MMi3FDXKnh9K6LZkD1c2DWriH2kFYg0ftNYlvz591GrcpcMXildiPXXQ==",
+      "bytes": 772,
+      "sha256": "342d70af72a01a2c614a3ab1d3f24de10d6d191ea1b46fa54a8ac7b4f22d08b9"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~9xf5Mncjb3Bva53b0xywZA5oVTeI794lTIaubDY5Gei0BoFs40_IyyK88QDJH-JWQkN0-9BN_4pDOnuyYrhNgQ==",
+      "bytes": 797,
+      "sha256": "0b1706fa3c4b6bc9b1d868b8d755620662be944e5317afa9693c626cdbdbdee5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~CsxXDg-ToAMg780c4--umIWS5uMhbUM1FX6tBkeH-BGMEGqxeJZGJvYOntnuwmrn41H3H-kFByqZ7sEnVNPGTQ==",
+      "bytes": 38,
+      "sha256": "c6734c8f2e683db7e43e46b1d0c7df5b7da705bb15c83ff1b119482849034e55"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~D6xfplTw5vre75y1oGnSWN_bH_xUgKCBg3EDPprjWmmXjz3uRjCv5YnYSoTOJYwi2d9Urfy3ajz21Gev9RS6AA==",
+      "bytes": 210,
+      "sha256": "24998cf629107f663e056ef471ce8c52bd621f6cd0f834196ac14ef453495357"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~DqpQz78QX7EqtP4beWEwqO54vx9I6C4S2vgd1O9-gU3j5YeRBTFgeuojzICwZ95wjZD08zH_f-j-RcyIZvSvhw==",
+      "bytes": 1589,
+      "sha256": "4505b9fce31514fd99245023a2fb9c10b9d8ec153c4cf73f5f58d0ad1d21766c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~EFe5x9TP35EzC837vTO_qw089tElaeqFl6bQLC-xwN2Hl_bzEi5l4Dj5hCFj3wGymWJZI80FuJf0CkzmIhbJoA==",
+      "bytes": 3373,
+      "sha256": "aff2477b43c30bf4caf42902586d81c2260a8052c7a4314522ec8e939db9e676"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~Hz6j8dORZexzgSsghzhmAnMGthctl62ZCV5iJzYFhHYEGD2sQ6JpIPynsGhuftFGCzvFDFXBPveK8yuL2S2fyA==",
+      "bytes": 275,
+      "sha256": "7c6cb382f714f1f27e4ebf0c185c532c33864052fa53f8a3ffab50c8a71f4499"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~IS9iXtQkGDuUgJM1wl3-K6OIM84Jy42LgIRdS5fNf-RXtvW4NrMXr86VIoaPwzTLH9IJgqRZd0kP8qUVD-wFhA==",
+      "bytes": 226465,
+      "sha256": "73db5b42ee0f7194e0e93e9cffc85fe1d16b9f5d3ddb58295c07b2c6b9f1c83a"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~NOA22qb94uAxlCPxP5wvBnDqSk6u4_qMRkNU9OzXfNspIRiBnOzaxYKujV1kd78HQ-g6kxMn01J9oIehoaPrzg==",
+      "bytes": 333420,
+      "sha256": "59280caf8202c668eea201dd619319fa54b25b0a2cedeae694c409cd1e5c256c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~O_CFIB1w5u7xxZgQMcxUhJsgGJAWO0Ox3dmIYiuQgKgAlesoeZ7YS2ak1sq-r-QdM3k9shj6kTXv2vYVZBDb3Q==",
+      "bytes": 2034,
+      "sha256": "59fe352588ccfd39cf2a8734cca36eb80bc6cd1acff1e028e5de3688f7ae048f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~oQSRUP4gCHJBCOy4Dpypz56HQWFFUJ4CUHTBar4Jc1U9xOPqX-AwF4YdXuHfWo_1dpR7jF4ZHP4cdoNWpOYa3g==",
+      "bytes": 3372,
+      "sha256": "d818d25f0b0b9d09d9c64a38b434e9610c21aa9a72ffce9bb76a0e45df0df604"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~OrTziIUu1sIBdVuDrFw5xXe7VFUi_TWdkZst40eYgGJTRTvowvIvMMJfg3uZCaVTirCFPwjYeBf_ZSPo6hy14g==",
+      "bytes": 1983,
+      "sha256": "9e3b7cf4e4e78547f891229d2a213fd3a4a0a452e01b6bc0dcb2edb8bc917d18"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~sed1HzU8HBS4tIiZXHbcAh_6xmWT1Mj3XkJFjbKNBqt1ReoxoQT-On11LlkSzakgZxZm9OOHdHzriETMSPWFkA==",
+      "bytes": 11409,
+      "sha256": "ff8ea8378b72b2ed51c84cfd79cc355d3ee8a9ef04d3ba78420b81a9af9ee138"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~t-VHWjk-bpc5QOLqbD429d3P1EucvwE8wrgE_k99tlczmrN9kIrbzJueIg2P7PanMcQolTEC-xxAx6jE5_EGTw==",
+      "bytes": 323,
+      "sha256": "650c1589f85093e1d22edbf1a40f7fdc2987bf0c752444adba66c325fdf9271b"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~UYpXiQtOiJp3cQEnSesHKnxmUcso-NLP35SzuMF2IT8sLS5CyFls8FsceqqsHBP9QlTQuoTesiVsc7IlLRWrzw==",
+      "bytes": 68897,
+      "sha256": "3fba6bf93547d93cad89ff176979991ce8a46fa9cb5c46145f1b537fd5a7796c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~Vt6L9nhCxelhFB9_-1cOpyOeYySbftNh8oxe9xAMaTLStoNIC9TbBr8v5gEqvCrZBa0Rrqd3_O-vmzTFYF7qdA==",
+      "bytes": 8585,
+      "sha256": "1d1298fe23c547e1dc2e73dd970fbd9a74b5400f27334cbaab59baf4d8ff4033"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~WTd8hzBAqd66tHE9bAEQpkFF9R1zkmTkWWYXt-7RsOFmgXxpRjJGrOMThRNMzsO0RVr6meWfj5Om6mhlDIZE-Q==",
+      "bytes": 3356,
+      "sha256": "cbb9a071b9beea07509502254cda11e319152758b7a8ebf52d7bc64498fbe1fb"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~X5Q-a7yeEf8iMOpdOTpsxiTHjShhrxH8qfyDa39kbCsgP_eAwdIEIcswX2Ia3gt8B6N4iO2Vtg8020ZPYt-I1w==",
+      "bytes": 11235,
+      "sha256": "5ca787938713e4e366597135241a375c9255e3dba94e4d459aee5cf75fc4696d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/data.0~XsDZvQneT08xTYkC-wr5i9ic_VywkHl4j-jqAEfSHnrx9Nc63S2nt5_4g46PPnKoN5wFrJHrJPyMKEOZA_NJrA==",
+      "bytes": 118,
+      "sha256": "96c79c49a11bd13c481fba12dd2796e6969e5ad3348a5b051418cea616b8c22c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~-GGJ7DaTQyACdEVg_B0KaxhGqSfhS1hO42PcTF63X8mPX5NKCMZ7okRf-CJxxG2hEhs-phSBw9_0GboMMkV24g==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~-zVH_azZHgwWMcRi3vZsHjTIMPGZur1fZwJzKt2QMasroG0Fg4B7r3GyYOpolhSoD7Rw_iE9nlqSVuB8wPWnqw==",
+      "bytes": 133,
+      "sha256": "dadacbf1729411b6d0800c0318a74f1e88c768695d207b17b8252e1dc22905b5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~12S0VA4j6ppPjALXoBq47MBlsbvJmlk1OS5EgSbqrcAO8XnDNZcf16GKZS2wxjzeqr1n9oAsfhe_O7sQ9H-XGA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~8hwgJ4dtSH80puTt42L0c_CWEUhY99MMi3FDXKnh9K6LZkD1c2DWriH2kFYg0ftNYlvz591GrcpcMXildiPXXQ==",
+      "bytes": 67,
+      "sha256": "ba48d94fe47a4f252ebfb3b5300a6e5ef30d48aed2d3309137236f68dfc02f60"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~9xf5Mncjb3Bva53b0xywZA5oVTeI794lTIaubDY5Gei0BoFs40_IyyK88QDJH-JWQkN0-9BN_4pDOnuyYrhNgQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~CsxXDg-ToAMg780c4--umIWS5uMhbUM1FX6tBkeH-BGMEGqxeJZGJvYOntnuwmrn41H3H-kFByqZ7sEnVNPGTQ==",
+      "bytes": 67,
+      "sha256": "729706efff72e92cf8dbd85f3d43419094d48800f5fc02b45b14e4ca4c93355c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~D6xfplTw5vre75y1oGnSWN_bH_xUgKCBg3EDPprjWmmXjz3uRjCv5YnYSoTOJYwi2d9Urfy3ajz21Gev9RS6AA==",
+      "bytes": 199,
+      "sha256": "714c522a35827fcf574821ce5180a0eee532ee8be4bb89597aa1d84674670e6c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~DqpQz78QX7EqtP4beWEwqO54vx9I6C4S2vgd1O9-gU3j5YeRBTFgeuojzICwZ95wjZD08zH_f-j-RcyIZvSvhw==",
+      "bytes": 265,
+      "sha256": "e51ca783a089a8d1872ada25b2f9b0bc6d674049c6bd1ce102353c231e5c47a9"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~EFe5x9TP35EzC837vTO_qw089tElaeqFl6bQLC-xwN2Hl_bzEi5l4Dj5hCFj3wGymWJZI80FuJf0CkzmIhbJoA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~Hz6j8dORZexzgSsghzhmAnMGthctl62ZCV5iJzYFhHYEGD2sQ6JpIPynsGhuftFGCzvFDFXBPveK8yuL2S2fyA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~IS9iXtQkGDuUgJM1wl3-K6OIM84Jy42LgIRdS5fNf-RXtvW4NrMXr86VIoaPwzTLH9IJgqRZd0kP8qUVD-wFhA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~NOA22qb94uAxlCPxP5wvBnDqSk6u4_qMRkNU9OzXfNspIRiBnOzaxYKujV1kd78HQ-g6kxMn01J9oIehoaPrzg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~O_CFIB1w5u7xxZgQMcxUhJsgGJAWO0Ox3dmIYiuQgKgAlesoeZ7YS2ak1sq-r-QdM3k9shj6kTXv2vYVZBDb3Q==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~oQSRUP4gCHJBCOy4Dpypz56HQWFFUJ4CUHTBar4Jc1U9xOPqX-AwF4YdXuHfWo_1dpR7jF4ZHP4cdoNWpOYa3g==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~OrTziIUu1sIBdVuDrFw5xXe7VFUi_TWdkZst40eYgGJTRTvowvIvMMJfg3uZCaVTirCFPwjYeBf_ZSPo6hy14g==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~sed1HzU8HBS4tIiZXHbcAh_6xmWT1Mj3XkJFjbKNBqt1ReoxoQT-On11LlkSzakgZxZm9OOHdHzriETMSPWFkA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~t-VHWjk-bpc5QOLqbD429d3P1EucvwE8wrgE_k99tlczmrN9kIrbzJueIg2P7PanMcQolTEC-xxAx6jE5_EGTw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~UYpXiQtOiJp3cQEnSesHKnxmUcso-NLP35SzuMF2IT8sLS5CyFls8FsceqqsHBP9QlTQuoTesiVsc7IlLRWrzw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~Vt6L9nhCxelhFB9_-1cOpyOeYySbftNh8oxe9xAMaTLStoNIC9TbBr8v5gEqvCrZBa0Rrqd3_O-vmzTFYF7qdA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~WTd8hzBAqd66tHE9bAEQpkFF9R1zkmTkWWYXt-7RsOFmgXxpRjJGrOMThRNMzsO0RVr6meWfj5Om6mhlDIZE-Q==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~X5Q-a7yeEf8iMOpdOTpsxiTHjShhrxH8qfyDa39kbCsgP_eAwdIEIcswX2Ia3gt8B6N4iO2Vtg8020ZPYt-I1w==",
+      "bytes": 595,
+      "sha256": "ee40bd9d3b29af13bdd416ee33f3c4e6a999b4ab9d8fe1c74e7f2f37e804b1f6"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Data/refs.0~XsDZvQneT08xTYkC-wr5i9ic_VywkHl4j-jqAEfSHnrx9Nc63S2nt5_4g46PPnKoN5wFrJHrJPyMKEOZA_NJrA==",
+      "bytes": 133,
+      "sha256": "6a51a26546384d1e25d56786fd3bad60fb74e57e2bd3440c4621b479e14c90d2"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-pair.xcresult/Info.plist",
+      "bytes": 715,
+      "sha256": "b76daba4703be2bd22482194e0d2b9bc57a1e56478daf9d49e561828a3fea404"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~0Bixb2sNPbAxZUjgIN-HlfT4ygn_pUFEdOoxCsWTvjryrot4X-GEtW5zRubaVgCaOshUG3vMdwwFPi2BB-XZyg==",
+      "bytes": 1591,
+      "sha256": "756ff40f55b5c6ea4fa7ad75a8f32a08aca40fefb5bc9a954a11c3d8d309ac0a"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~0pbv4liGofcUztnwka4oe8ewDNVwqEluJ9GTao1RUsL__c_L8V1bY-D1G1HL8j_RDVSQ70_W1FyxCJ0ZPzzELg==",
+      "bytes": 227438,
+      "sha256": "413403d0a7b73684c59a6238d46ff8342f3dd8d0726cf65a7a4baf1175c0ec84"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~3PtcB-Ej6XW1puCEdCuzOtn_b4kjf7OoEIfVsYILkSTBlGXgHTCHZ1s8UEPDB2C9WKW-4xfmPhOsv91od7qCoA==",
+      "bytes": 224941,
+      "sha256": "376e2dddef74c152d06e0d232cca84cf90e71f3209fd753d3f83286d09620e89"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~5h-TrvyY9-6ibI0MzAEhxtXqEh4DOxBrh3zya2NArJDWMpehN7D05KdT80VExfj3CbpMhV-0RUaCGNO75Upnlg==",
+      "bytes": 206,
+      "sha256": "232e7915cfa576e7bf073dcbfe5ff6583f08c83f3435400f7916da140df5a2d2"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~5zOLYZlwjFI2zXBBJB-pCKtikIlblA-3PZhOy8eMzSlYQ5FwuBHTpvh6qG9RuldrflEQmadJDOdGtVCMNiusfA==",
+      "bytes": 14382,
+      "sha256": "76e7d89fe8e540036db706fdd886c8079546b96bb0a3e8605c4e2ef7f890428c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~7Oz-aIPVw9OKyCnKCvjOGjmYBA_m0iVPeGENdiELi9GNaCgayMS35D-UUoJK4tPi2isXhVireyLmwfrmkLA34g==",
+      "bytes": 3154,
+      "sha256": "f3e0782a54408415b5229c87cc743690b8647ccfc4bea1d63d0deb9d9a3d50bc"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~AXohsvZ3kD_WeimrMSvopYPwnOtzbX5ZF6sU1AqOQQq010widJYq-O1FTD2xo-630CTbszk1hJKR84Brpyf68g==",
+      "bytes": 51507,
+      "sha256": "cc9a838a0a7a7656d619ed5069975d47e3a5e0489987b4554d6a6023fbb30d75"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~azbkQmm01OYK0TcMR-H-s2181XxshR_bMGBiSeGc2RNqQqsnWfCM2Yn8PCHKQpoYXAX8j5P16SIkD7_MqZE9ZQ==",
+      "bytes": 38,
+      "sha256": "0a3e38a7ee2f4a7971fb4853eb1fdbd6acbeae91d43fcf4a6e70f65e3371434d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~f6TxDtFZ9KW9hkaENFBEPS8Ux3Ukj3w8LhK261i3Nz5byVGkgxlvIw1n8m8T9MkpHwISVZM7gYnUPWnL7ZgzLA==",
+      "bytes": 809686,
+      "sha256": "7604c15b3e1ad086b3918f76a5431d105ed700f1f1fba80ee6a8c22799a6b2a3"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~H5VkAVea87cNzJhv-LVRm1MqMJQ4sAHUt3ErKOnPnwCN17ASOt0IeUrPYXlG-ovpkQfr1_uavXQmDRKYeksC6A==",
+      "bytes": 776,
+      "sha256": "4b7afdf125b465574c522ec1d16e49fd9e6395ff2f0be7518e2258cb1ee47f98"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~HTWkc1bpMBdeR3kecJ0bB8V_iK4BQx5kQQ6P4qMnZlAtfct9A7uJ2Cy-ha8NR08GZLnTfKJrfzs0kO8jjIPjew==",
+      "bytes": 116,
+      "sha256": "58e0fab4023b0b2f5013fc71b60509dc342ca1c4c719bc5898687d0b2226e6b6"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~LLdLElzSuuZUixfT7kMEHPYiNfLUeNfkmCJ6T3lX-AaKlO-umheZ0xtEzePkDAcXR3AXCyWc6q27TL0wCleDCA==",
+      "bytes": 3289,
+      "sha256": "bcd0699cc8980558ee6cc629c10119f5e7c04adc56879dc8636c5df736679649"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~MZRoyL0abgTX7xonD0_5GRBdRHPdC1MgOCsuC_ZfzL9Li8gVyaLHSVuSpRHkGSM6D5qxwWfKoRVZu0_Ixru2HQ==",
+      "bytes": 276,
+      "sha256": "fd90ba84445b6a3b96c9590480b7eab418f54cdadc22f29a87cf401f4c8e5d79"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~odam__9wn8-ExvHh5dniEhW4MhH82CpWDA7ysTI3H4VVfwnOSbXSq2olVBC_fxnCkIf52BB1bG_TI9syRgseNg==",
+      "bytes": 109,
+      "sha256": "2e11505062872d7e3cea431acdbab7b83bc5785421e33e6e39805da71d706f84"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~pmavN-VVblsfo9ihNIr-NMev6bmtyIB-tZLs-MQ7v1Flz5AhBNcki5l3AeUdpYDl1rWrMOKQKkqzVC2iNysESA==",
+      "bytes": 230317,
+      "sha256": "1f82dfaf6ea04f01d9cd2f04a04edd5715bbb590926d14195bb1086a653afa12"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~qiR1kGoq2olJ_d7arYpybWI2fHTdYRPMoxfBifzXIXSGcDolth4sUY3rQdppLRTwG_rZE1vz2qZT51dVtP9B7A==",
+      "bytes": 664975,
+      "sha256": "028e8bc1fa7977ce3f0f1530fde291a9bd029523a4aca0973a05fce49cbcd13f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~r3b9BHLvYy-sucaS7rfVG-BwYgNpUcwthoZ0EvEYrpr-BPrTe9N8OPJvuWnR9az1HWMVLy-6DFSeuDPnsYbT5w==",
+      "bytes": 3028,
+      "sha256": "2b2d54337b3cccc93ef47ce10f1a34e2ff9da66cffb4925e06951b160764b5b9"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~ruT9ZF7R0YEIGZ9Dh1fj3jS_Y7PWKMLczkrMdu7vcZXo8ehgqek5kiP6Y2ecnuaXjP4k-UGOnsyYPFFy2VkEFA==",
+      "bytes": 804,
+      "sha256": "9700c4dda2d39c5896567d4434115a44e1a96bff04f308a50033fc076089cfbf"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~Ste9f8yTpUfRpBgz3CU0TQdF1gFGKhnM1e2VpWx67R3izTAlk1FTX0z7cqk52hkLiof8MLiOUOH7zl2vW8SLyg==",
+      "bytes": 3045,
+      "sha256": "1c6abdf675771cedcf40edeffd07624e0d7cf805a309148587423d94d90c56eb"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~t3SbIrLja6QHLC8U-uSxPYDRbN5x-ekkH_ZeO4MqbFWLMPyKELx9xNK9af35e28GZ2gRTdLl95oc8cu7TUd4PQ==",
+      "bytes": 29052,
+      "sha256": "2bb5fe9acd4856aedd15d471e9170a40c0f90392a60d5102259c0882a27ec868"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~Trt0xPt4ST6znHRa-8_83ReJqxLEI7aFQX3xqET1bsBAOWULxWbPHKgIkem5m4tzxTi45A-fpIq1G9M_OSYh0A==",
+      "bytes": 219903,
+      "sha256": "b60c2839e65a7d5e2c9f9a992c892a94d9da471a6902604e3bdf8a714297feef"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~uLilXbN5rdbyQrJqBMNB5HMnGH5DPMjnOjWbcLK600TSlkbU6Mn3bakMjVFM6NPB96XA3Piu6BIGk5BjL65D0g==",
+      "bytes": 2177,
+      "sha256": "3aa4b4ceb6eaa3e2c567b7485413e9d53a8e5e165a9fd4e35f1a80ccb6a389b5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/data.0~z1-GVcGKFrAkSnIcIa9pdYMq7pdxAi5u3NqAloHrGsmpsLvbwQjLyXpAxfHwC-zCVEFGtB1d-umoVDki9hXrJw==",
+      "bytes": 323,
+      "sha256": "a3b524e10fa2af5c6eb528021f5bb6979dcbd4273813ac6e1d347fe4e590b647"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~0Bixb2sNPbAxZUjgIN-HlfT4ygn_pUFEdOoxCsWTvjryrot4X-GEtW5zRubaVgCaOshUG3vMdwwFPi2BB-XZyg==",
+      "bytes": 265,
+      "sha256": "62eb863ac08c55c11cd8ed85465d63901513b654597a5af9952fc528ae3a58e3"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~0pbv4liGofcUztnwka4oe8ewDNVwqEluJ9GTao1RUsL__c_L8V1bY-D1G1HL8j_RDVSQ70_W1FyxCJ0ZPzzELg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~3PtcB-Ej6XW1puCEdCuzOtn_b4kjf7OoEIfVsYILkSTBlGXgHTCHZ1s8UEPDB2C9WKW-4xfmPhOsv91od7qCoA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~5h-TrvyY9-6ibI0MzAEhxtXqEh4DOxBrh3zya2NArJDWMpehN7D05KdT80VExfj3CbpMhV-0RUaCGNO75Upnlg==",
+      "bytes": 199,
+      "sha256": "4421452c1561f5fee4ad20f6adc6a5c4b0333be2675c786a6bdef2ff95761323"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~5zOLYZlwjFI2zXBBJB-pCKtikIlblA-3PZhOy8eMzSlYQ5FwuBHTpvh6qG9RuldrflEQmadJDOdGtVCMNiusfA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~7Oz-aIPVw9OKyCnKCvjOGjmYBA_m0iVPeGENdiELi9GNaCgayMS35D-UUoJK4tPi2isXhVireyLmwfrmkLA34g==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~AXohsvZ3kD_WeimrMSvopYPwnOtzbX5ZF6sU1AqOQQq010widJYq-O1FTD2xo-630CTbszk1hJKR84Brpyf68g==",
+      "bytes": 661,
+      "sha256": "c194e077f5e972936410fede4f67b1048941e389e7d309b82005af6ad90ea1e7"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~azbkQmm01OYK0TcMR-H-s2181XxshR_bMGBiSeGc2RNqQqsnWfCM2Yn8PCHKQpoYXAX8j5P16SIkD7_MqZE9ZQ==",
+      "bytes": 67,
+      "sha256": "d14fee826bb57d006e4be68cfd648e975700be461edd7a8c6b11940e79a82829"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~f6TxDtFZ9KW9hkaENFBEPS8Ux3Ukj3w8LhK261i3Nz5byVGkgxlvIw1n8m8T9MkpHwISVZM7gYnUPWnL7ZgzLA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~H5VkAVea87cNzJhv-LVRm1MqMJQ4sAHUt3ErKOnPnwCN17ASOt0IeUrPYXlG-ovpkQfr1_uavXQmDRKYeksC6A==",
+      "bytes": 67,
+      "sha256": "200db84b34e9af1bdcb52145a18509d0fad4982a78d5496eddabe8905de70e41"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~HTWkc1bpMBdeR3kecJ0bB8V_iK4BQx5kQQ6P4qMnZlAtfct9A7uJ2Cy-ha8NR08GZLnTfKJrfzs0kO8jjIPjew==",
+      "bytes": 133,
+      "sha256": "51523a4d2bf4d645fa98411d4eb20fb442ef1bee2d4b493d5cabeadf48ba117c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~LLdLElzSuuZUixfT7kMEHPYiNfLUeNfkmCJ6T3lX-AaKlO-umheZ0xtEzePkDAcXR3AXCyWc6q27TL0wCleDCA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~MZRoyL0abgTX7xonD0_5GRBdRHPdC1MgOCsuC_ZfzL9Li8gVyaLHSVuSpRHkGSM6D5qxwWfKoRVZu0_Ixru2HQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~odam__9wn8-ExvHh5dniEhW4MhH82CpWDA7ysTI3H4VVfwnOSbXSq2olVBC_fxnCkIf52BB1bG_TI9syRgseNg==",
+      "bytes": 133,
+      "sha256": "91c3a89b3f9c835d7667c4b83e12bae8899683ab63e767fdaec4f8b254f35845"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~pmavN-VVblsfo9ihNIr-NMev6bmtyIB-tZLs-MQ7v1Flz5AhBNcki5l3AeUdpYDl1rWrMOKQKkqzVC2iNysESA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~qiR1kGoq2olJ_d7arYpybWI2fHTdYRPMoxfBifzXIXSGcDolth4sUY3rQdppLRTwG_rZE1vz2qZT51dVtP9B7A==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~r3b9BHLvYy-sucaS7rfVG-BwYgNpUcwthoZ0EvEYrpr-BPrTe9N8OPJvuWnR9az1HWMVLy-6DFSeuDPnsYbT5w==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~ruT9ZF7R0YEIGZ9Dh1fj3jS_Y7PWKMLczkrMdu7vcZXo8ehgqek5kiP6Y2ecnuaXjP4k-UGOnsyYPFFy2VkEFA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~Ste9f8yTpUfRpBgz3CU0TQdF1gFGKhnM1e2VpWx67R3izTAlk1FTX0z7cqk52hkLiof8MLiOUOH7zl2vW8SLyg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~t3SbIrLja6QHLC8U-uSxPYDRbN5x-ekkH_ZeO4MqbFWLMPyKELx9xNK9af35e28GZ2gRTdLl95oc8cu7TUd4PQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~Trt0xPt4ST6znHRa-8_83ReJqxLEI7aFQX3xqET1bsBAOWULxWbPHKgIkem5m4tzxTi45A-fpIq1G9M_OSYh0A==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~uLilXbN5rdbyQrJqBMNB5HMnGH5DPMjnOjWbcLK600TSlkbU6Mn3bakMjVFM6NPB96XA3Piu6BIGk5BjL65D0g==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Data/refs.0~z1-GVcGKFrAkSnIcIa9pdYMq7pdxAi5u3NqAloHrGsmpsLvbwQjLyXpAxfHwC-zCVEFGtB1d-umoVDki9hXrJw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-prepare.xcresult/Info.plist",
+      "bytes": 715,
+      "sha256": "2a4f7c1d67402edf693d8d2129905572635725179b91076d58d97144c113329e"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~--OdT24GcbyV8hIL4k6abIe2ChDPuluC00RyanxLL6C90rIG__gJKHJ4UxEZa1cpFGwuTv7erE80ZBDAFjVFqw==",
+      "bytes": 1593,
+      "sha256": "1d3153b4e0474ca780a5445dde974e3b00b99c373c2f7893317bbaa64af8dfa9"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~1ttUmVAaN1u2P5K7KzOUsH5WvAgl1qaVyb138onc68rx2eEgeLUMPmqiQkX3mNoWJ-hH5zkfXjvhqS5cUB9dEQ==",
+      "bytes": 2551,
+      "sha256": "83693f71b0629f611170d14d6805f1418bf6d9ea4e72e67c884344b7d749a256"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~9ipK5hWATNCRrs3_vZv4auOuAUqlqgXXAGwbhkE6tGL_XlsMcTKbhGmh5xbFRdD563BxPj6CouE6R-wAflqJYQ==",
+      "bytes": 38,
+      "sha256": "0a3e38a7ee2f4a7971fb4853eb1fdbd6acbeae91d43fcf4a6e70f65e3371434d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~bNcXglt7RPEbJLSSWsHATP-MCZmH5VkBf3V_82Vrgtaw_zHPOO5LI4JroqHl_BnVDtIykgvr1902OJ9wobPcCw==",
+      "bytes": 274,
+      "sha256": "3104b116d4e61d806046d22274d49563ee5d5aa29cd01081aea8d61d356bae84"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~fgdSHdhOxRomRHXTwk1-yXwfJ-bmSISmjynxZBZ0noTpJvAx5yBM0WnlVCyCJ5DY5Hlujh7xvWSWNfBOAVSZaQ==",
+      "bytes": 802,
+      "sha256": "0d610e5a1c8ee1383d16cde8b96fca00e9b4185b48f84b23a5e0dad3afdaf339"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~GjZFZLQwDgTAlGsRdhu5WtJKbTWEJ1b3sxjoRREUmMzOBWXgQlfbgl1dnUKSQk8IzUDCbXbKcEdQ7YePI5hOtA==",
+      "bytes": 324,
+      "sha256": "e82d2aea0d9f50d0595fc5e6751b09f03f0184e71725bcfb2e269c51e4cfb4ce"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~L1yyccxfXs4DoTv5pd0GU2o6yJxgpS1DkJ33LgRMiIOWwDB8VxWVWWp8BM6dFvqK8rsG1IFMder4Zoy0LEefng==",
+      "bytes": 2951,
+      "sha256": "baa1b1a311e961bfd1331ba4fd36aa4930c03c16f9839c365e6d48629317d28f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~rT0hUubQ51SNcdHe-w6htr9Hp3SABQxn_4sCbKWq15NXEPiMh7zhqXne_R51-V2i-GnmeUR4rpy-zGfXoJ5zQQ==",
+      "bytes": 204,
+      "sha256": "95b10c752157302ee87bb2ddfa7ae45ae263df92253f6e81eec87e925e826189"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~S2LwNnv9Ms72FMFeIKqlUrpsp_82w4yij4eDkCYLJJUq4DNK-jEi4jZfcDmO7px7RrXbj0CdeS3mtcsjXDTikQ==",
+      "bytes": 776,
+      "sha256": "b8123c767ace79bb4febf38e60a012465b86127ed8d762d1c6de06a9a55d55b9"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~TBLrGIhTc8DQI9gVEvEkXFC01s51HINAeX5puuduqd-HVWdkIp0TgQrzqTEwpxn8m-HkZFhyN7TI-fa_INA9HA==",
+      "bytes": 224415,
+      "sha256": "56b7dc7c6a8aa3d64dfcfe83c6f89013e4cabaec4a9372e5c324ee601c72ab63"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~udYA7e8s3t_N3_7Cf72qYBpadqlF3CDYto2W00noIf-6Dzk3hx1KRKvTX4jlKvlJoO0QFGTE7R43ZDtZ-NE3sA==",
+      "bytes": 118,
+      "sha256": "4e0588d60424d83f78728d3d16b41c096a0bd95d9d2caa9b51732295540d332e"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~vxJAOTfUdLq-FYQ2eOB7FJjVhGOYBsMYNMvdnIpJxbzRrH5qcqaMEXAB8b2ODJmZWv0gzRPcwWRdXihVskr0xA==",
+      "bytes": 6368,
+      "sha256": "e1073f76e3e9c3559a839556441fd4c92c0b43f21dab2b27075c88178b5b499e"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~x14L5fJt5TVMfx-Jm6jugxPT16w12P0Jn5FqFz3zXrkUzhyOlE0OC4xJ3w0iSxB1hVLwSn3tjVO-PwAhP9HKvw==",
+      "bytes": 3666,
+      "sha256": "b08599a8bb3051ceb7e33e4423978890d888c90240b1f0a97df2afc6862629cd"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~Y7KDFSdkFa_Aj-DKCSV-BCexO3Q6p0xEkZXCrzoE_VlP8vmFjNS-xOcmuozNiAWkzz0sqfLYpWHPQ8XSN1Jlhw==",
+      "bytes": 50919,
+      "sha256": "dd61de708c252de2716f2a1e4ff16d4df350cec8c328bce79ec5d67801723568"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/data.0~zFTsSBYY474pX0EOb4CPEpW-Zp1mrV-etXT7fm273kQSHYMje1S_rpyDp5rL2rylc6WJ5jtmhw8I6QJEi3Pv5g==",
+      "bytes": 109,
+      "sha256": "6c8332d536e5dde4dc437a607af889100569ede9b0b6ea11c4c8355562acb39d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~--OdT24GcbyV8hIL4k6abIe2ChDPuluC00RyanxLL6C90rIG__gJKHJ4UxEZa1cpFGwuTv7erE80ZBDAFjVFqw==",
+      "bytes": 265,
+      "sha256": "819b810bc4dd920a79589a1d325e429c855a717e73fec329d723a05046bea41b"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~1ttUmVAaN1u2P5K7KzOUsH5WvAgl1qaVyb138onc68rx2eEgeLUMPmqiQkX3mNoWJ-hH5zkfXjvhqS5cUB9dEQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~9ipK5hWATNCRrs3_vZv4auOuAUqlqgXXAGwbhkE6tGL_XlsMcTKbhGmh5xbFRdD563BxPj6CouE6R-wAflqJYQ==",
+      "bytes": 67,
+      "sha256": "6f164bc62330d67b94ec1cd0e69b1e883c5474599581ba78100eb3dff39da622"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~bNcXglt7RPEbJLSSWsHATP-MCZmH5VkBf3V_82Vrgtaw_zHPOO5LI4JroqHl_BnVDtIykgvr1902OJ9wobPcCw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~fgdSHdhOxRomRHXTwk1-yXwfJ-bmSISmjynxZBZ0noTpJvAx5yBM0WnlVCyCJ5DY5Hlujh7xvWSWNfBOAVSZaQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~GjZFZLQwDgTAlGsRdhu5WtJKbTWEJ1b3sxjoRREUmMzOBWXgQlfbgl1dnUKSQk8IzUDCbXbKcEdQ7YePI5hOtA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~L1yyccxfXs4DoTv5pd0GU2o6yJxgpS1DkJ33LgRMiIOWwDB8VxWVWWp8BM6dFvqK8rsG1IFMder4Zoy0LEefng==",
+      "bytes": 133,
+      "sha256": "83f20acba714e34613ef942acae5afa93cc6cb9c27c743f6df639e59846232e0"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~rT0hUubQ51SNcdHe-w6htr9Hp3SABQxn_4sCbKWq15NXEPiMh7zhqXne_R51-V2i-GnmeUR4rpy-zGfXoJ5zQQ==",
+      "bytes": 199,
+      "sha256": "b226d1f2033deb304562116e5bb76d6ac80146a28785e39922e8c51394c69c93"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~S2LwNnv9Ms72FMFeIKqlUrpsp_82w4yij4eDkCYLJJUq4DNK-jEi4jZfcDmO7px7RrXbj0CdeS3mtcsjXDTikQ==",
+      "bytes": 67,
+      "sha256": "ad8e7b93669324f230aab95ca0c804a7fbe779b6fa4144003c6038c7827ed76e"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~TBLrGIhTc8DQI9gVEvEkXFC01s51HINAeX5puuduqd-HVWdkIp0TgQrzqTEwpxn8m-HkZFhyN7TI-fa_INA9HA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~udYA7e8s3t_N3_7Cf72qYBpadqlF3CDYto2W00noIf-6Dzk3hx1KRKvTX4jlKvlJoO0QFGTE7R43ZDtZ-NE3sA==",
+      "bytes": 133,
+      "sha256": "bb2710a8131eec354664f6473f60d4fae75de9f7b451b0055b49446583256756"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~vxJAOTfUdLq-FYQ2eOB7FJjVhGOYBsMYNMvdnIpJxbzRrH5qcqaMEXAB8b2ODJmZWv0gzRPcwWRdXihVskr0xA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~x14L5fJt5TVMfx-Jm6jugxPT16w12P0Jn5FqFz3zXrkUzhyOlE0OC4xJ3w0iSxB1hVLwSn3tjVO-PwAhP9HKvw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~Y7KDFSdkFa_Aj-DKCSV-BCexO3Q6p0xEkZXCrzoE_VlP8vmFjNS-xOcmuozNiAWkzz0sqfLYpWHPQ8XSN1Jlhw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Data/refs.0~zFTsSBYY474pX0EOb4CPEpW-Zp1mrV-etXT7fm273kQSHYMje1S_rpyDp5rL2rylc6WJ5jtmhw8I6QJEi3Pv5g==",
+      "bytes": 133,
+      "sha256": "553947014729565eb266616444ffb2422d4edc725ced55a826e2d59893e900c6"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-cancel.xcresult/Info.plist",
+      "bytes": 715,
+      "sha256": "105c6d59e7b484b45988c1ae50a5c3ac625d8f93d5d500ff33f082747335fec5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~-uNIbgbouhBCa2Y9X8CGbdOz712iJF_MHVQCHhjLyyXc15fSv7iElPrVEX263RICbhKbqElII3A7-i7dG6mLyg==",
+      "bytes": 8842,
+      "sha256": "09bb733c4e21c8b01b4e9d4bf103aa76e9e269189f011f17e7dfec8fb272ca99"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~2rf9JGUaK1dwNvwSfzJrHdkl0I-tVzeuwlWSHIrIam25AYnbldszhv9r3Q1wVpkQjnmHiZf47JDoOW_zFA8YXw==",
+      "bytes": 2554,
+      "sha256": "ac0a50dbd212f220060669a80b9106c3d945b3d1f800a0c92cde67626017b6f0"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~3S-t_0DzYJo94_faAPegww6i-n9FfnNVl8tXbObM7-3lpNzwY_5THmGMVqxi3hLe-qIb5p2PRRFAk9UmAZw5Rg==",
+      "bytes": 773,
+      "sha256": "9c1d47d28c27d9eadbfd1174c5aa2c3d52e9d788f273a5f70740eb60ad1ee03c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~47RT7ufAFXp39bN_ouu-bwTBu-AQSAiwK5_LDwZq7gRfYjNHKTHGxR2I8MBVpMQTnp8l47EiWDQXlXFFBDdpDg==",
+      "bytes": 274,
+      "sha256": "8fb2b71368ab86a106d11ac74e39424fb6010c8a54ad9590e48692e2f331fb4f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~bGGWvroafeFU26lyA2ly0NtmdV96viU4h5bLpeTCcVjfVM3J4RBjeCP9Kp1MZxd0R3oJweCByhxRFGojdVH-dw==",
+      "bytes": 116,
+      "sha256": "4a304a06fb6ed50ac61b9af8e47ff200e5b4574ef2ab7d423ac3420e6787bd40"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~cVz3x8u5yq6PvqrDufZAVeHvDlecd3VQ7tMjBlbFhCS24Du637DduGkLWJB4KXJrAUEhq3NuD8sydtaYbcFOMg==",
+      "bytes": 2537,
+      "sha256": "1d427edb19df5915d3284e21d90e87c0643f2e9dcc621cab94e7725f74d82381"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~dKL7ij665CLn0goDGqZV-3Yq6acKssrqSTYbNPmBV0jYr-4APQjdQOdfhg8N9dvTSVC3H0x51vjblbLBe8sHsA==",
+      "bytes": 207,
+      "sha256": "74b46d2e22df620ff8aa05ddecbcde3fd887b3e77a7f12c6e19c7b726058144d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~gmT9PqBD38CsgMtSkHGn4gfMQOkGlnRaNkuM5NWuyOwxXihqph_7uTgtKAKoYjsgxfZ51QtPGw2dmtft8_0WyA==",
+      "bytes": 794,
+      "sha256": "edb54ea5549d992e237fe6e0d9aa246146c5fd1d59b428372ff8e4bb1689b515"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~Ilo107MO3rrTN4LwZrJOXByCl9MYNXjCEvvqPegsJSR-Bya6Oaq66fEl9YhFszXhSsm4dpCgNyKDL4VVtn1AMw==",
+      "bytes": 184198,
+      "sha256": "8329b30d32af18c0651d39a00dbb4e10f22a0d1abb6fcc0274ff45b8eaff46b5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~Jpc-QMjWoGgDAcPnA0Ui_u9duCaTjw2rZ77LNQrbVTN0JevbaIB-XzsR02CSCl8JbBDl-2IUtj9R7net50bqJQ==",
+      "bytes": 324,
+      "sha256": "3029046ecae267cf52be3636ed30e246030961d6c9d290a62c885965bdec159e"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~k9XzyT3GSSsPgwk6F7s1kVV0DQPkoTYBHh9-JUpiilanFnlNupu9jsJX9AF4Ekw5VxyDw92ZQbzeZqOGy_bpvQ==",
+      "bytes": 38,
+      "sha256": "c6734c8f2e683db7e43e46b1d0c7df5b7da705bb15c83ff1b119482849034e55"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~kGTehuuFJFBdX3DLJOhI_il-95ctQR-E1HC7mWuNZqNaWlx1s2ZKt4hBmdfMDJDoqw9w8VI1GO8l0vOnsrjdxg==",
+      "bytes": 6042,
+      "sha256": "cb133cadb86877e5133ebd8a502a0207c2508bbeead6161e9693882f3eb715b5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~PG7Yis2Tt6VqkzKIvKvfJcomEAlaNamCqmaXYgKNKh4Q1TzIWeFTRavGm6Mbewrt0Ke0EwvsJAxxSQprXJX3TQ==",
+      "bytes": 1588,
+      "sha256": "07e31c98306ce14955a9523e2bfe869225da249e4f2d418a842e5faf8808bc9f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~pKogD3IwwkapV51lewgfQkBdEWLt4ynO20H4LfVq1dZNVgdxtGVF2sioK_2vIo84nJDNrY3Q7nQwvortaabO3A==",
+      "bytes": 7872,
+      "sha256": "c3cbb319e6fd5833c54884a73f6d1beaf719624b04883e0520ab226e03692432"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~PM1WqPSG2OTfEpMAgkpaNyOXKjnq89hrW31HFwSxfLg_OJUHE1P1cTa4bJdz03fQLHWxY_QC-2CAXCvYAAcUNQ==",
+      "bytes": 2562,
+      "sha256": "f477e249b4961df2c20ee899236fdbbe77c2ab34c305fb6eb86675001e1aefd5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~QHkflLcA2_RRc8vtn0nCO_y8efyrmWSqWjz_1mcFvhNMJKbmmj5z_XMm6vZlZgZQLWhONT-pSS4HHRLiUEdmPQ==",
+      "bytes": 267487,
+      "sha256": "b1c5b5eadc8d340cd6b975e1467d9e28894bddb5b136778b04ea6d71229f287b"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~tE2NVvxXApdIDw1WSk4ozHY6r39rKnwX0ls9ltPOL5GaC5sAr-hMRB1gTfU3X49GOItFcs0F9jsK9PEaCR6IQg==",
+      "bytes": 224497,
+      "sha256": "998811e03e45acff50d98b13fcb1a9de21ac320b531e6934713c2ba22a909a31"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~ttsVeb1Soz5oXMG21lECterTeVFl50YNaaAhb-jxiqPaVsMpB9td0gWkReYjJDJTJeBkt6F7lk8FlIWyRgsiyg==",
+      "bytes": 2596,
+      "sha256": "3fe5d07fe8b6d06d2e3f2c7191a71222c93c946a36458d8720d9ce8efd86dea3"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/data.0~z600Vq_BH32XhD_xzdX3VlcJb0rWsgH_MT3tgvI5WWjzVLVGdY08SunX4mCTEftR3Qn5BqqnFA3N5vKcVhSabQ==",
+      "bytes": 108,
+      "sha256": "2b8faee250049573d83e952066cf78c078fccdef10ad96faf5e935bf87057d91"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~-uNIbgbouhBCa2Y9X8CGbdOz712iJF_MHVQCHhjLyyXc15fSv7iElPrVEX263RICbhKbqElII3A7-i7dG6mLyg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~2rf9JGUaK1dwNvwSfzJrHdkl0I-tVzeuwlWSHIrIam25AYnbldszhv9r3Q1wVpkQjnmHiZf47JDoOW_zFA8YXw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~3S-t_0DzYJo94_faAPegww6i-n9FfnNVl8tXbObM7-3lpNzwY_5THmGMVqxi3hLe-qIb5p2PRRFAk9UmAZw5Rg==",
+      "bytes": 67,
+      "sha256": "7e92e2302194a5e103f4550530a6c7a8d344b7f5d5e09245cce4997edebda8c4"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~47RT7ufAFXp39bN_ouu-bwTBu-AQSAiwK5_LDwZq7gRfYjNHKTHGxR2I8MBVpMQTnp8l47EiWDQXlXFFBDdpDg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~bGGWvroafeFU26lyA2ly0NtmdV96viU4h5bLpeTCcVjfVM3J4RBjeCP9Kp1MZxd0R3oJweCByhxRFGojdVH-dw==",
+      "bytes": 133,
+      "sha256": "eeab7bcb52dbe5bf9a5a69d18cf5e74f828dc51bfb0fa594c32cadd1d8adaf5e"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~cVz3x8u5yq6PvqrDufZAVeHvDlecd3VQ7tMjBlbFhCS24Du637DduGkLWJB4KXJrAUEhq3NuD8sydtaYbcFOMg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~dKL7ij665CLn0goDGqZV-3Yq6acKssrqSTYbNPmBV0jYr-4APQjdQOdfhg8N9dvTSVC3H0x51vjblbLBe8sHsA==",
+      "bytes": 199,
+      "sha256": "00b36f102f428792664a6d6f7b030a18cba03e6f7136fec52ca1801467970484"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~gmT9PqBD38CsgMtSkHGn4gfMQOkGlnRaNkuM5NWuyOwxXihqph_7uTgtKAKoYjsgxfZ51QtPGw2dmtft8_0WyA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~Ilo107MO3rrTN4LwZrJOXByCl9MYNXjCEvvqPegsJSR-Bya6Oaq66fEl9YhFszXhSsm4dpCgNyKDL4VVtn1AMw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~Jpc-QMjWoGgDAcPnA0Ui_u9duCaTjw2rZ77LNQrbVTN0JevbaIB-XzsR02CSCl8JbBDl-2IUtj9R7net50bqJQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~k9XzyT3GSSsPgwk6F7s1kVV0DQPkoTYBHh9-JUpiilanFnlNupu9jsJX9AF4Ekw5VxyDw92ZQbzeZqOGy_bpvQ==",
+      "bytes": 67,
+      "sha256": "b76df0b376f71852851eb3f655bc57e410524e986520d5731755e0acca96a6a9"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~kGTehuuFJFBdX3DLJOhI_il-95ctQR-E1HC7mWuNZqNaWlx1s2ZKt4hBmdfMDJDoqw9w8VI1GO8l0vOnsrjdxg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~PG7Yis2Tt6VqkzKIvKvfJcomEAlaNamCqmaXYgKNKh4Q1TzIWeFTRavGm6Mbewrt0Ke0EwvsJAxxSQprXJX3TQ==",
+      "bytes": 265,
+      "sha256": "f197d633c21adbc8101eac0b4b0f0b9d7080bca1d22e1179a629c195127be3b4"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~pKogD3IwwkapV51lewgfQkBdEWLt4ynO20H4LfVq1dZNVgdxtGVF2sioK_2vIo84nJDNrY3Q7nQwvortaabO3A==",
+      "bytes": 397,
+      "sha256": "c6374454b8d6d861c0cd2ae8d372f0af120ad70670127a7a526d2997a4f63eb9"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~PM1WqPSG2OTfEpMAgkpaNyOXKjnq89hrW31HFwSxfLg_OJUHE1P1cTa4bJdz03fQLHWxY_QC-2CAXCvYAAcUNQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~QHkflLcA2_RRc8vtn0nCO_y8efyrmWSqWjz_1mcFvhNMJKbmmj5z_XMm6vZlZgZQLWhONT-pSS4HHRLiUEdmPQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~tE2NVvxXApdIDw1WSk4ozHY6r39rKnwX0ls9ltPOL5GaC5sAr-hMRB1gTfU3X49GOItFcs0F9jsK9PEaCR6IQg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~ttsVeb1Soz5oXMG21lECterTeVFl50YNaaAhb-jxiqPaVsMpB9td0gWkReYjJDJTJeBkt6F7lk8FlIWyRgsiyg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Data/refs.0~z600Vq_BH32XhD_xzdX3VlcJb0rWsgH_MT3tgvI5WWjzVLVGdY08SunX4mCTEftR3Qn5BqqnFA3N5vKcVhSabQ==",
+      "bytes": 133,
+      "sha256": "3ade5cda412c3454a939a230fbf30d2753bb410593d7d3b5912736ffe4e8159b"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-delete.xcresult/Info.plist",
+      "bytes": 715,
+      "sha256": "61300357bd1254f3fa55efe56fb99b643baf056fb3ce93b9800bcd9361085075"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~66Jog37HtpbTY-GRfWwjYC2HJFejBXqWoYnUwnmise6Rq_FN7pDuE1n3j5eH5KN2xyLIhNZx8_fPUYgJP2WBuQ==",
+      "bytes": 2670,
+      "sha256": "a56f8cd84db5a0eeed7b83c7779863bbe19623df4c9edb8a8b21210e82ee7a61"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~6KNFWVI-Z5mFbI5EOLpGi6VdqUou6gDm0wYE5rF2lqSxiejoYir5R9WqF9SsZTWBm21y7IzR33V96wfQJrxUpg==",
+      "bytes": 38,
+      "sha256": "c6734c8f2e683db7e43e46b1d0c7df5b7da705bb15c83ff1b119482849034e55"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~7N2noNcr32f8CDSIp4D4ct6jjAcDsxPhwiZ-FwUO7DuOojjpjtbXa--BHG4ejRaBHZaErKTeSDsAOlF5Y8RS5A==",
+      "bytes": 209648,
+      "sha256": "73fc7a23ebe773e139cd3d3607deb6a5fefd52ccfc172864f00fb27a618c5a53"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~8GMDHzqJJlq7s_qMnkEXJPKcznbWoACYRToJ4TZ3_JTIOyjLzD7bt0qsVo6AbMSvPJm6-F2H2foKOAdeOf7wHA==",
+      "bytes": 117,
+      "sha256": "8a72bc00490ab3eeab80828e4820a19517ea3e10714b429599f51931e4eed072"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~A5HLhtPPWCmHc5U1mlqrgxdnXHYD6B4zPBW2_pbPFkPWMSdCPKKp6UR5TDefP6pttmb-ZdZI_YYOhRA1ZXcL1A==",
+      "bytes": 222335,
+      "sha256": "3faf430dd8a42730a6e48e9dc788346f6cd7c405166cd2f13a692f0e5996225f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~AQrxGV5PPVcw3wm-3M7NzwFsOVWhkQEb6CictUQTc912omhlQ8TCcnOy_ot8Sq8042M3DH4WhjuT6MzwJ2IEZg==",
+      "bytes": 109,
+      "sha256": "e86950b9562a6a3ac3a18468c457402f7302b59215ee3d5c2e48ecbbe87d29f2"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~AZgEKYKqmtlN1KWV8e3JEkLwna-X3BWIsbk-8ifjU-fcR80KdBxtE_lIMigO56Jkvi7rTXyKecvulKcwakP2Qg==",
+      "bytes": 23795,
+      "sha256": "e7a66550926d8ac38120d9bc9fcdad0c229d547e05e67126718bf9bedacbca57"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~DGAoqfYLahEjKaDJue6bjqnRHGncAC5LXIYlftvr9sKtxOKfIPJRmcgRpbkLXBWC824J_KYVl4V9neI7QPAx3Q==",
+      "bytes": 773,
+      "sha256": "2221cc61d3a226efdef4dc825eeddd3c3d0872c3cd248135d0577abffd908d12"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~DGlEep9FV7YFMA555-GwK6iuEy3wUqCQDo9fbDNbbRUsAI0Q-E2N0fEWrr2jjiljz2Yvt3nEK55BFW84WnZ80g==",
+      "bytes": 784,
+      "sha256": "b133405fe93ff8ed1e2cb734b5bfe9cc9dae9618736b46af80d32f31f75d7229"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~FsqFBSwXm3c5BQ9YetDXqAiIqYSGO6xBRbawq-pO6XwOpj4O2q9RP_4Jobc7MvBvxeizdQICrZp8zvlrUmJOkQ==",
+      "bytes": 228068,
+      "sha256": "251f68afa98e13d0ccbbf5153478ec37136805c14a990d228277ef704d8d3b9c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~Gfz9PdLTeN6ArLUrPaPBkWc0frKxm3PaNo5K8WcUsYf3zZTOX7oWc9q4Eu8PRLSDTbmy4_GSuYiqJW4EJMyJGQ==",
+      "bytes": 325171,
+      "sha256": "18f9fa27b9876f7928a16c4a4b2686eccbb002d1e723ede813de27d114e5d277"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~HJ6D_ETY7i_Cyu7_bsK4FOK9neWUAB1IBm0cAKMJAEwfPzT91lSmI5UAcS833r56aBQxmVN_0hL-tELyzOUCzw==",
+      "bytes": 276,
+      "sha256": "a9eded5d89863e7c6f5eab76eba3c4a4b3bae6ea2065ae2e4a682542e081b67e"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~kztjHz6x72llLgzBczaaZZ2bq5kIvNL63aP0C9sYKNG56188obvs7JMETtdRNspMBj8LlNdbnEnTa3Tv69LNow==",
+      "bytes": 12418,
+      "sha256": "ab6edbf82aec3805e6a98f8792bce81f1504cb03cd9e074eaf0abc9074afee89"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~lnE7s1lA2O9w_2yrOwg_KciJ9lfOK0FrEPIXxhI9DEGYaA2QeIzL0ciUjtTTQJXM0RBEd91RVgfku5cco_dO5g==",
+      "bytes": 324,
+      "sha256": "5b9f63b7b0af81bad79e0565dd49a84d6ee0cab6b9438042fe4484b5bfd2cf5c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~nkWUJlxM9Rc_LVWnFkPuvG0dFVEL0wJ74M3Mok9qkdD52baeKvFOYzEx11PYpIHV3dy7apxggF1oKTf-AXbQ5A==",
+      "bytes": 204,
+      "sha256": "97b4f4026a92a87fc2ff7e6d3752711bd1da62f637e61fa7e5baa72a19863fb2"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~O1TnPRNSitf9Szl3rs1BK76xytIGVpXUehiFh9o-e7j6ydk6sKQTQ9rJ3isS45EtIkyIB-XwZb8chM4ESS2RrA==",
+      "bytes": 9570,
+      "sha256": "784880522080cbbf9e87ba3ceae3af16a08ee35805edc7ac6d6a2df4dc3b52a9"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~oWWzreyv1wdCR8H8U-onS6GwFFUhndz5ZMRAXk6yW0l54902rusTVNPR0j-wOsitmqujAT-4pbIkBVp_yssOHA==",
+      "bytes": 3552,
+      "sha256": "abdab1465a9d69ce2df277c17c2de9d86f0fbdd1eb8ee9ee6937ec381459dce4"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~RGVKcOwGgmlaPC7sFyClKOHHwAT8KNgMapeEoHsH91Jvg4dom8h2H-9Mzx6Gaqli5NAv6Mo8CcmfZO8cF0fRMQ==",
+      "bytes": 2635,
+      "sha256": "18dff7ad52bd3c55fb3a6e59bc63ee475264298a0bea0c00b56a976569e7b7a6"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~SnQk6N6hxJpW-mG5Kw-SLVexGSMxxctBVbKYt9bKM_cH5nrlcLcBPmHPsOoo2B8BbyyVGA2JNOgT6Kq1IvHYrw==",
+      "bytes": 2651,
+      "sha256": "857a84128e338ce0c1b420395a12542dca4b34aab471125f7ddbc7c808c073bc"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/data.0~yKWVQlBotkneek5ivMFRdQZAncmhW6qpeboJTlqrcvhEPoCsNrn1QLnV4HTZEsYOvZbIEIu3K0NUEmED5alk0w==",
+      "bytes": 1590,
+      "sha256": "7d0ec9f2a8009d8670ee3741d24e3ccd1003b1f9948f47c9c2f02ae8c1f80df5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~66Jog37HtpbTY-GRfWwjYC2HJFejBXqWoYnUwnmise6Rq_FN7pDuE1n3j5eH5KN2xyLIhNZx8_fPUYgJP2WBuQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~6KNFWVI-Z5mFbI5EOLpGi6VdqUou6gDm0wYE5rF2lqSxiejoYir5R9WqF9SsZTWBm21y7IzR33V96wfQJrxUpg==",
+      "bytes": 67,
+      "sha256": "c9ce43445e8ad5f38f3d9c2baae42a40089600fae613162c035d7a615870eae3"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~7N2noNcr32f8CDSIp4D4ct6jjAcDsxPhwiZ-FwUO7DuOojjpjtbXa--BHG4ejRaBHZaErKTeSDsAOlF5Y8RS5A==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~8GMDHzqJJlq7s_qMnkEXJPKcznbWoACYRToJ4TZ3_JTIOyjLzD7bt0qsVo6AbMSvPJm6-F2H2foKOAdeOf7wHA==",
+      "bytes": 133,
+      "sha256": "cb8a4c7402b5281923b92b9e53ae7c6f05d64d919404a619df1b754d17d5a5ca"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~A5HLhtPPWCmHc5U1mlqrgxdnXHYD6B4zPBW2_pbPFkPWMSdCPKKp6UR5TDefP6pttmb-ZdZI_YYOhRA1ZXcL1A==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~AQrxGV5PPVcw3wm-3M7NzwFsOVWhkQEb6CictUQTc912omhlQ8TCcnOy_ot8Sq8042M3DH4WhjuT6MzwJ2IEZg==",
+      "bytes": 133,
+      "sha256": "8c1d2c912333abf68861499dd0da34d91024f6ba1adc1a0227d8e86f375e206f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~AZgEKYKqmtlN1KWV8e3JEkLwna-X3BWIsbk-8ifjU-fcR80KdBxtE_lIMigO56Jkvi7rTXyKecvulKcwakP2Qg==",
+      "bytes": 463,
+      "sha256": "82c366a0d1aa0351126048e7f48dd867627e087665013664fdb05d4f9ea2bb0b"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~DGAoqfYLahEjKaDJue6bjqnRHGncAC5LXIYlftvr9sKtxOKfIPJRmcgRpbkLXBWC824J_KYVl4V9neI7QPAx3Q==",
+      "bytes": 67,
+      "sha256": "0d6c4c24b7a45dc23a89c3ddeade94dc45ff03188b657bf3d71e77f857d9e1ad"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~DGlEep9FV7YFMA555-GwK6iuEy3wUqCQDo9fbDNbbRUsAI0Q-E2N0fEWrr2jjiljz2Yvt3nEK55BFW84WnZ80g==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~FsqFBSwXm3c5BQ9YetDXqAiIqYSGO6xBRbawq-pO6XwOpj4O2q9RP_4Jobc7MvBvxeizdQICrZp8zvlrUmJOkQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~Gfz9PdLTeN6ArLUrPaPBkWc0frKxm3PaNo5K8WcUsYf3zZTOX7oWc9q4Eu8PRLSDTbmy4_GSuYiqJW4EJMyJGQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~HJ6D_ETY7i_Cyu7_bsK4FOK9neWUAB1IBm0cAKMJAEwfPzT91lSmI5UAcS833r56aBQxmVN_0hL-tELyzOUCzw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~kztjHz6x72llLgzBczaaZZ2bq5kIvNL63aP0C9sYKNG56188obvs7JMETtdRNspMBj8LlNdbnEnTa3Tv69LNow==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~lnE7s1lA2O9w_2yrOwg_KciJ9lfOK0FrEPIXxhI9DEGYaA2QeIzL0ciUjtTTQJXM0RBEd91RVgfku5cco_dO5g==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~nkWUJlxM9Rc_LVWnFkPuvG0dFVEL0wJ74M3Mok9qkdD52baeKvFOYzEx11PYpIHV3dy7apxggF1oKTf-AXbQ5A==",
+      "bytes": 199,
+      "sha256": "0ccea4848e98bdbb17e1a2828810ffe16cabfe50a78fda93c2c453051b70364d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~O1TnPRNSitf9Szl3rs1BK76xytIGVpXUehiFh9o-e7j6ydk6sKQTQ9rJ3isS45EtIkyIB-XwZb8chM4ESS2RrA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~oWWzreyv1wdCR8H8U-onS6GwFFUhndz5ZMRAXk6yW0l54902rusTVNPR0j-wOsitmqujAT-4pbIkBVp_yssOHA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~RGVKcOwGgmlaPC7sFyClKOHHwAT8KNgMapeEoHsH91Jvg4dom8h2H-9Mzx6Gaqli5NAv6Mo8CcmfZO8cF0fRMQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~SnQk6N6hxJpW-mG5Kw-SLVexGSMxxctBVbKYt9bKM_cH5nrlcLcBPmHPsOoo2B8BbyyVGA2JNOgT6Kq1IvHYrw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Data/refs.0~yKWVQlBotkneek5ivMFRdQZAncmhW6qpeboJTlqrcvhEPoCsNrn1QLnV4HTZEsYOvZbIEIu3K0NUEmED5alk0w==",
+      "bytes": 265,
+      "sha256": "2c5851175c10c1a7384c0bcdb6efd684309592e13341a303e7ba04fdeff39d22"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-profiles-migrate.xcresult/Info.plist",
+      "bytes": 715,
+      "sha256": "f39230e91049d72e49fab54313db5edabf952f880328b364b88c288c06f09c96"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-runtime.log",
+      "bytes": 114096741,
+      "sha256": "def64df2749e50aacb96e655bcaf587514323c91740342906719d383e884bce5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-service-events.jsonl",
+      "bytes": 1653,
+      "sha256": "210d9678d5995e3991de06092f0768683be712960ccf1635b266911ce9d3d899"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-service-original-events.jsonl",
+      "bytes": 5603,
+      "sha256": "2f27973136e30f674b01b83516f1a4b5ea68e977d60d8be66b30c3e486071630"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-service-original-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-service-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-startup.png",
+      "bytes": 276904,
+      "sha256": "54401f33d48d7f909b235abd9407cb97ffc6d084c7395c2e5a704ebc4fe51d5d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-ui.log",
+      "bytes": 617604,
+      "sha256": "ca86786c16dfea63bed2c91ec87a5f4087ab1bac23b08267adab30710130c2ff"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~1dsMxHxsMB5WZ72NIe83iZHSl07duJCicDccPqS5zlkRh2A4qfAaWL1wWpnhMmLzcAm3nEMElf4dFCsOc1x0pA==",
+      "bytes": 2073,
+      "sha256": "32b4dae4d239b14e64ded026095406e961100313459d8b6ba70d8095dd274a54"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~1JihNruXtHkuFoR059VsHoav86PQS2y4x9qrl9tRLzCoTBOU_PPtVUMPZxEmjbrpnLZQpGQ6b_U1Z69tsV5lwg==",
+      "bytes": 2064,
+      "sha256": "8107cf35ac16af2da40cb099f81fc195d3ed9276f7540bd6cc10c034087e5d25"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~58ZzmmrzXDnpUEO0iTIe83f2xfLRsWhIuKT8Qjfs__5knT2bbMcg9eXnkoI7pU1mKx9vxNMdi5oLi0QVbIWDQw==",
+      "bytes": 4591,
+      "sha256": "c2c6dc129bf4bd5cc8791b193d99347f9f5e8ea98cb29510149802ab335464ff"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~74fbw44Pm8pfMycpqIsFMBRr6UwCln_P6EuY3HyqrlffunDsZUsbRckj0cgZbBnQNIMfSdKocDv6Mm6nsd0Pgw==",
+      "bytes": 773,
+      "sha256": "649207055bd47e7c2aecd83942d673c22fe50156538c80814f4c6da8b3ad49ec"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~7_S47ON3zzjlgjr6OpGa0GrIW2tKrPzFnO9ATnK3gho7FjVmW1A9Z4i3WzPJmhAOhdon_XLBre2i5qOjKBh3yg==",
+      "bytes": 3543,
+      "sha256": "8f493bbc7466345f89fbf82689b232f835a369ad924a3a09cd01822631bd9e23"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~_V6t-vs8tOi60iOn1p17D3wOUzWcmjjR3edvSfUJ6h4pwZAvz4PPJeKfb0Et8lI_YGnD9rvqnmF4dKTZxUEB0w==",
+      "bytes": 460722,
+      "sha256": "c84abf20477f3894ae9b063cf8391fb154120d5c173feae1a3e66524cc120614"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~b7zAMt6SQEF4eaX_NZsCHd5Jl_y4TWdL-huajE5mN5HvHlmyqH42Sdj81ksTlYUOPuSWCVG_9tQduoqtYUy1ug==",
+      "bytes": 781,
+      "sha256": "23fefa7d8c10bbb7f78278c7093ddbb044b35167ea501936e9707eafdfe58eeb"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~d_NdFTxZy40I1Q1vsDvS7W6r_5iviA6Z5Gpb3YY931NU7k2Z5kBIVqRNBBoIAb4iFpQo2amRpWlr2sj7gzdZ3A==",
+      "bytes": 3463,
+      "sha256": "d95344e3f01dfff911a96da92c2fecd6395291f2c6e88eb3370eabae7a7d702e"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~E9Q3Bw8W28zumSJJeSuP74UBzJCgGNQBmnzfVWySd_gDJY2wOoHwHoc35rMBK-Dfit1tPNcMt-Y5-rQGmGjN8g==",
+      "bytes": 115,
+      "sha256": "03349fec6ae19140015640df94179de338ed506c11061a7d8959d17d5e0e6fb0"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~eJycZR0JT77GnK2YD6RQQDlsrCy0iTNH3UYM1PBDg7N4k3ytnHNs7kcFPIoLjwVaICpr2lRNEA5LnADJxDvZVQ==",
+      "bytes": 3492,
+      "sha256": "ac1f66165089e19cc987dec1a9b37a6b6dd86d09bd69c85174fdc0aa6ff7f019"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~ey_ks1Xh58CWd1BdhyaP1IxgN1KVYbLwbZ48DVkjjWDC1q44HIWNEwQ__3e_56tQBRahZWRRXlof0OQvktKT0g==",
+      "bytes": 1589,
+      "sha256": "3a7570dd75b3dc9438b3f0d6bc35725383561c6aa93154766de5f25cee7b081c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~ftRlHoaByQ47HR1jo9rQigKqTD6_hIeN3MYPDl43RoTaW9cvajVlfDc6OHh6HITkL3Wz3RMIlKhTqZ2AZwrNww==",
+      "bytes": 170924,
+      "sha256": "ba85f19bdc1144f120332d615604b5815de6dc439900084042a63f12f4ceaebd"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~iKQkm--f9evvaH6wMfJuHSksZ97Plku7AFncsMDbL_96dDUXcOLvRrOlLcvtsS2lBvfMv01nwGSZETX_KBlEGw==",
+      "bytes": 206,
+      "sha256": "a7dd12016fa39fedb02eeea4dfca9b4c719062e583ccc789b32e63b94bde336c"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~KOsQ9hSh72NT_aStX2rLKwK5FwdNfF8tZEmmmDQeflyS8bTo0U1zyH4SfScZ5bqu8L7klhOC0RyorVLaL-OHlQ==",
+      "bytes": 3364,
+      "sha256": "4d44312e703ee18b1ae9476df3c6faea317b32de47c8eafbb9896fbc833a7dfd"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~LVpq35NFpTNspvZ_3SoKFvWApgxQ7axEnHALQ9wXd8tAVDhJIgC4tqRzcDE37rSPqHFmko8OxJM2OekwRTBA2A==",
+      "bytes": 109,
+      "sha256": "0a6e5fbbe371c7e3f6d1ba859ea91667cf9f67000e21d4bf82971bfd00d2c26f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~nVZ0wbh5qs3WOX58otwG8IBek0US4F_bJB5xBYhrj3cjrf9gAhb2Qg-1yz-FWZ6j83S7aWi-X-m_2imIbp4UAg==",
+      "bytes": 261409,
+      "sha256": "5cad8b28974d0f2391e006e323565c8ef33f65393445b6aeb85c1fa5dfd16529"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~nx-SGxitEHHOk05WqdJ4674WBE-b3riQCvXgGl6WzZiqBtdGoe5OT14QQoeSAZWsjr8lqCrT0Zyfo5M_x2z_dg==",
+      "bytes": 38,
+      "sha256": "c6734c8f2e683db7e43e46b1d0c7df5b7da705bb15c83ff1b119482849034e55"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~Ob1i-Z9YFzaaPOwW5Gw-MlHbZRu9GJhzOPRqC9USr7RATpDyIerWhu26Y8GJ41Khc64jlGfYkwDhWSrfTXjabg==",
+      "bytes": 14167,
+      "sha256": "e8135e6e49d1df9dd92abe4ff3ebbf97726e511f40fae5ade89ac26110f4f61a"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~sHP-Ua6Bnl6LkLxuuB_bsgrJ5VIUEo1BSNcNv3kwC7RSCzCodVE9RhAFKOQSQVtHrCTcQoNFx1kcX9HRL4ikoQ==",
+      "bytes": 9119,
+      "sha256": "b5933578b05b66b8065e9097af32110c505e089372df66c2590b66f1d6c88bc0"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~ukFrXIg4oWjYrMqxe9NydKkABsnEtne4J4uHJgZQ9_IcC9-TS-KljhCKH8Xe9m7a8WWa7R6KljIS3mA7G_qEIA==",
+      "bytes": 323,
+      "sha256": "147513bc0d3b1927851722fcb064f16e3231864c33d1e480e9cd1d08edacb223"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~Vcg90TXJ7VBd8eF4LqWGx0iHqFtMOWS-fRBJar3oxrA0Q6NO5jqLyaKhHMZ1qfExiQm1HkApmBEi0gIAbTFzMg==",
+      "bytes": 81727,
+      "sha256": "2ba56ac9ecdb0d98cc3ee2cc2b5f0a16bf5b4695107b144d6bb25f1e74ad7fee"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~w1jEi5yI5Gs7Dgaiv6zye_0ozS5KlTGbs1zHWNdiFMQNi10Ie9-6Cesbjzc10BnT2jyJGDRAqHsSDCWoQRTGzQ==",
+      "bytes": 11176,
+      "sha256": "930225943cc0a2c72c09a37cf9185ecdb041fc3f08eb65e5e6050308e8a2fe32"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~YhIqYwJSN7ozrI7YWllh3rVqgkF9FAd7YA_80ZR9f5m-wOlW4rrdHvmSS0_vMfXP0ZodKdJUSe5YGoU1NR7VRg==",
+      "bytes": 276,
+      "sha256": "739aad0abae50f7355013916c12628ec99e1420cf1644260285ec783e1ed8446"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/data.0~Yz5FXWfPZyv9ApBqr9KjsaYYHUlDmV9fUcNywh4fcRuIlUxiNetPQieO6TX2VXZg7a_NRT-l2n2P7VYRYdpE_w==",
+      "bytes": 77333,
+      "sha256": "99c19fe47f841e7061d59fac2259ce1af3697b8afa771405f621835adbcff7ca"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~1dsMxHxsMB5WZ72NIe83iZHSl07duJCicDccPqS5zlkRh2A4qfAaWL1wWpnhMmLzcAm3nEMElf4dFCsOc1x0pA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~1JihNruXtHkuFoR059VsHoav86PQS2y4x9qrl9tRLzCoTBOU_PPtVUMPZxEmjbrpnLZQpGQ6b_U1Z69tsV5lwg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~58ZzmmrzXDnpUEO0iTIe83f2xfLRsWhIuKT8Qjfs__5knT2bbMcg9eXnkoI7pU1mKx9vxNMdi5oLi0QVbIWDQw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~74fbw44Pm8pfMycpqIsFMBRr6UwCln_P6EuY3HyqrlffunDsZUsbRckj0cgZbBnQNIMfSdKocDv6Mm6nsd0Pgw==",
+      "bytes": 67,
+      "sha256": "62db226d7199cba05e7088302baec622cf59add3e99cb04fa9f8d76e68e5b3b4"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~7_S47ON3zzjlgjr6OpGa0GrIW2tKrPzFnO9ATnK3gho7FjVmW1A9Z4i3WzPJmhAOhdon_XLBre2i5qOjKBh3yg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~_V6t-vs8tOi60iOn1p17D3wOUzWcmjjR3edvSfUJ6h4pwZAvz4PPJeKfb0Et8lI_YGnD9rvqnmF4dKTZxUEB0w==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~b7zAMt6SQEF4eaX_NZsCHd5Jl_y4TWdL-huajE5mN5HvHlmyqH42Sdj81ksTlYUOPuSWCVG_9tQduoqtYUy1ug==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~d_NdFTxZy40I1Q1vsDvS7W6r_5iviA6Z5Gpb3YY931NU7k2Z5kBIVqRNBBoIAb4iFpQo2amRpWlr2sj7gzdZ3A==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~E9Q3Bw8W28zumSJJeSuP74UBzJCgGNQBmnzfVWySd_gDJY2wOoHwHoc35rMBK-Dfit1tPNcMt-Y5-rQGmGjN8g==",
+      "bytes": 133,
+      "sha256": "65eb9082c8dbbf9e77da1595acea7586e624770a2acbb4ee3db595b7531d28b7"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~eJycZR0JT77GnK2YD6RQQDlsrCy0iTNH3UYM1PBDg7N4k3ytnHNs7kcFPIoLjwVaICpr2lRNEA5LnADJxDvZVQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~ey_ks1Xh58CWd1BdhyaP1IxgN1KVYbLwbZ48DVkjjWDC1q44HIWNEwQ__3e_56tQBRahZWRRXlof0OQvktKT0g==",
+      "bytes": 265,
+      "sha256": "39eb0a51d0cfc5877f76a30afbaa53dcf8a9f61d6b4a696d69d5782a9f03fc6b"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~ftRlHoaByQ47HR1jo9rQigKqTD6_hIeN3MYPDl43RoTaW9cvajVlfDc6OHh6HITkL3Wz3RMIlKhTqZ2AZwrNww==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~iKQkm--f9evvaH6wMfJuHSksZ97Plku7AFncsMDbL_96dDUXcOLvRrOlLcvtsS2lBvfMv01nwGSZETX_KBlEGw==",
+      "bytes": 199,
+      "sha256": "099f158b378cf0011f8ce1d869373f4962c1b643e1bbc3c02517951d7c7067d5"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~KOsQ9hSh72NT_aStX2rLKwK5FwdNfF8tZEmmmDQeflyS8bTo0U1zyH4SfScZ5bqu8L7klhOC0RyorVLaL-OHlQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~LVpq35NFpTNspvZ_3SoKFvWApgxQ7axEnHALQ9wXd8tAVDhJIgC4tqRzcDE37rSPqHFmko8OxJM2OekwRTBA2A==",
+      "bytes": 133,
+      "sha256": "11b89134e7a91ad3c531c374bce431cae6f9773c04f0915a3b52c5da612e7f7f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~nVZ0wbh5qs3WOX58otwG8IBek0US4F_bJB5xBYhrj3cjrf9gAhb2Qg-1yz-FWZ6j83S7aWi-X-m_2imIbp4UAg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~nx-SGxitEHHOk05WqdJ4674WBE-b3riQCvXgGl6WzZiqBtdGoe5OT14QQoeSAZWsjr8lqCrT0Zyfo5M_x2z_dg==",
+      "bytes": 67,
+      "sha256": "583a9ecafa583da96a20a13a074e5277ae78742ee4bcd0c9dea91ffb225eb9ca"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~Ob1i-Z9YFzaaPOwW5Gw-MlHbZRu9GJhzOPRqC9USr7RATpDyIerWhu26Y8GJ41Khc64jlGfYkwDhWSrfTXjabg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~sHP-Ua6Bnl6LkLxuuB_bsgrJ5VIUEo1BSNcNv3kwC7RSCzCodVE9RhAFKOQSQVtHrCTcQoNFx1kcX9HRL4ikoQ==",
+      "bytes": 727,
+      "sha256": "8dc5c0770be8b8fdc908c27391e11c855d7df4b62efb2017af016602c4ca3730"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~ukFrXIg4oWjYrMqxe9NydKkABsnEtne4J4uHJgZQ9_IcC9-TS-KljhCKH8Xe9m7a8WWa7R6KljIS3mA7G_qEIA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~Vcg90TXJ7VBd8eF4LqWGx0iHqFtMOWS-fRBJar3oxrA0Q6NO5jqLyaKhHMZ1qfExiQm1HkApmBEi0gIAbTFzMg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~w1jEi5yI5Gs7Dgaiv6zye_0ozS5KlTGbs1zHWNdiFMQNi10Ie9-6Cesbjzc10BnT2jyJGDRAqHsSDCWoQRTGzQ==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~YhIqYwJSN7ozrI7YWllh3rVqgkF9FAd7YA_80ZR9f5m-wOlW4rrdHvmSS0_vMfXP0ZodKdJUSe5YGoU1NR7VRg==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Data/refs.0~Yz5FXWfPZyv9ApBqr9KjsaYYHUlDmV9fUcNywh4fcRuIlUxiNetPQieO6TX2VXZg7a_NRT-l2n2P7VYRYdpE_w==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next-upload.xcresult/Info.plist",
+      "bytes": 715,
+      "sha256": "58268d3dbaef801d16293fc01a56e8dba901b09e05bc5942581cef8bbceca8ee"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/ios-next.json",
+      "bytes": 2584,
+      "sha256": "8c14b4005cb4dad2bd1b9524a76f0f061242b504d1fc6cf063cfbcac51833f76"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/phase-receipt.json",
+      "bytes": 70,
+      "sha256": "2e83eded2ef2afdb9fcf141f1ef5816078ce44480316789f435671aabd7aae6f"
+    },
+    {
+      "path": "15337199817/dukto-next/dukto-next/DuktoNextMobile/build-ios-simulator/toolchain.txt",
+      "bytes": 41,
+      "sha256": "291a1ce5bc2d95ed2fe49308c679c6ef463591bbfea4ee64f603d1150a3ca84f"
+    },
+    {
+      "path": "job-141556206450.log",
+      "bytes": 66735,
+      "sha256": "86f455d08d8f7f71ea5e950f500567d1929d5dcc6bdbb7155da81d696acdc272"
+    },
+    {
+      "path": "visual-images.json",
+      "bytes": 8099,
+      "sha256": "0a53ca62fc432c808d90bc3dc45e4cf65c02d49ef52d301cb17da6c0d7a60583"
+    },
+    {
+      "path": "visual-sheet-0.jpg",
+      "bytes": 333078,
+      "sha256": "bb4fe52f91cc00ea3b0c35c9c020ca6375f528d929ddda772ee8726e6e1077c2"
+    }
+  ],
+  "reviewedDate": "2026-11-30",
+  "visualReviewPending": false,
+  "visualReview": {
+    "uniqueScreenshotsReviewed": 22,
+    "allContactSheetsReviewed": true,
+    "sourceManifest": "visual-images.json",
+    "contactSheets": [
+      "visual-sheet-0.jpg"
+    ],
+    "scope": "实际查看全部联系表；CI原始结果和待复核标记不改写",
+    "observations": [
+      "实际查看配对输入和系统Files选择界面",
+      "核对传输状态及管理资料界面；通过范围以原始断言和独立文件回读为准"
+    ]
+  },
+  "summary": {
+    "checks": [
+      "uiEndpointAndFingerprintEnteredBeforeIssuingCredential",
+      "uiPairWithPinnedFingerprint",
+      "uiAuthenticatedBrowse",
+      "uiDownloadAndIndependentSandboxReadBack",
+      "uiFilesDirectoryUploadAndIndependentServerReadBack",
+      "keepBothPreservesOriginal",
+      "uploadSourcePreserved",
+      "uiProfileListSelectAndMigrateToDifferentPort",
+      "uiCancelDeletionPreservesExactProfileBytes",
+      "uiConfirmedDeletionRemovesLocalProfile",
+      "downloadAndRemoteAuthorizationPreserved"
+    ],
+    "checkCount": 11,
+    "overallPassed": true,
+    "processRestarts": 0,
+    "sendRetries": 0,
+    "truePortMigrationVerified": true,
+    "profileDeletionFullyVerified": true,
+    "profileMigration": {
+      "originalPort": "50526",
+      "newPort": "50527",
+      "originalEndpointStopped": true,
+      "changedFields": [
+        "port"
+      ],
+      "identityAndCredentialPreserved": true,
+      "independentProfileReadback": true
+    }
+  }
+}
