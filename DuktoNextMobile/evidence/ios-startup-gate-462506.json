@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-29",
+  "sourceCommit": "9db9c9326dbee27b45bac3f5294aacfbe427c816",
+  "buildRun": {
+    "id": 46250612348,
+    "conclusion": "success",
+    "androidPackageSha256": "a1d92fa0b474ab18cbf694710d8ea97ab969c5bd20bfa9dbac2d156721c114f6",
+    "iosUnsignedArchiveSha256": "90409baf11c42383bb8b0c0232c4197b03908096ade8cb67842857e4bfabb422"
+  },
+  "regressionRun": {
+    "id": 46250612326,
+    "conclusion": "success",
+    "jobs": 6
+  },
+  "failedAttempts": [
+    {
+      "runId": 46250612396,
+      "jobId": 141307761112,
+      "artifactId": 15306177443,
+      "artifactSha256": "sha256:a8d2321114ebb9f966383f3f79827c8968b868ec5f7260222c6b12134e66ae01",
+      "failedStep": "Install launch receive and send using complete Qt app",
+      "observed": "进程存活；故障截图显示应用欢迎界面；未执行32批接收、UI文字/文件/目录发送及系统Files流程。",
+      "startupLogMarkersObserved": false
+    },
+    {
+      "runId": 46250612345,
+      "jobId": 141307760759,
+      "artifactId": 15306386865,
+      "artifactSha256": "sha256:3acc8995db415b421829397df6a599fb97ab314f3b636776978d1659b5f89d8d",
+      "failedStep": "Exercise actual Next UI pairing browse download and upload",
+      "observed": "进程存活；故障截图显示应用欢迎界面；未执行Files配对导入、认证浏览、下载或上传。",
+      "startupLogMarkersObserved": false
+    }
+  ],
+  "diagnosticCaveat": "即时失败为启动日志标记缺失。该门禁不能单独判定产品启动失败；系统日志中的App Group entitlement拒绝尚未确认影响，产品根因未定。",
+  "validationChange": "新增共享iOS启动采证器：记录日志标记观测值，要求进程存活20秒及非空截图，继续后续真实收发/配对UI作为功能证据。",
+  "localTests": {
+    "command": "python -m unittest ios_startup_tests -v",
+    "passed": 3,
+    "failed": 0
+  },
+  "changedCodeCiStatus": "三项本地测试已通过；当前工作区修订尚未提交，macOS模拟器CI尚未运行；不得据本地门禁测试勾选iOS UI。",
+  "sourceArtifactsPreserved": true
+}

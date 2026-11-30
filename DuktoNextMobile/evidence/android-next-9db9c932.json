@@ -1,0 +1,684 @@
+{
+  "date": "2026-11-29",
+  "runId": 46270189467,
+  "jobId": 141369150580,
+  "artifactId": 15313308769,
+  "validationSourceCommit": "9db9c9326dbee27b45bac3f5294aacfbe427c816",
+  "applicationBaseline": "9db9c9326dbee27b45bac3f5294aacfbe427c816",
+  "apkSha256": "a1d92fa0b474ab18cbf694710d8ea97ab969c5bd20bfa9dbac2d156721c114f6",
+  "jobConclusion": "success",
+  "passed": true,
+  "deviceTest": false,
+  "artifactZipBytes": 2709348,
+  "artifactZipSha256": "c23bd607e1acf0fd0fbc65e4f889c5d73cf587b97b2f518b2c2da0efd357e224",
+  "downloadedZipDigestVerified": true,
+  "result": {
+    "passed": true,
+    "deviceTest": false,
+    "scope": "Android模拟器安装启动原始arm64开发APK",
+    "sourceCommit": "9db9c9326dbee27b45bac3f5294aacfbe427c816",
+    "steps": [
+      "originalApkHashAndAbi",
+      "install",
+      "foregroundAliveAndNonBlankFrame",
+      "productionApkSharedTextUiSendAndHash",
+      "productionApkNextUiPairBrowseUploadDownloadAndReadBack"
+    ],
+    "apkSha256": "a1d92fa0b474ab18cbf694710d8ea97ab969c5bd20bfa9dbac2d156721c114f6",
+    "abiList": "x86_64,arm64-v8a",
+    "systemVersion": "15",
+    "nativeBridge": "libndk_translation.so",
+    "installOutput": "Performing Streamed Install\nSuccess",
+    "accessibilityEnabledBeforeLaunch": true,
+    "systemDirectoryAliases": "drwxrwx--x 245 system system 16384 2026-11-29 14:01 /data/data\ndrwxrwx--x 245 system system 16384 2026-11-29 14:01 /data/user/0",
+    "launchOutput": "Starting: Intent { cmp=org.duktonext.mobile/.DuktoActivity }\nStatus: ok\nLaunchState: COLD\nActivity: org.duktonext.mobile/.DuktoActivity\nTotalTime: 2846\nWaitTime: 2859\nComplete\n",
+    "pid": "3082",
+    "runtimeErrors": [],
+    "screenshotSize": [
+      1080,
+      1920
+    ],
+    "frameStddev": [
+      24.41033558741031,
+      20.949709310986712,
+      26.119348857527275
+    ],
+    "r6Send": {
+      "bytes": 86,
+      "sha256": "5851a31e3f6a6feda57ce819a3095afe280e015e1e5f36c6e7ecb50c1bd290f5",
+      "utf8Text": true,
+      "independentWireParser": true,
+      "passed": true,
+      "transport": "Android emulator 10.0.2.2 TCP4644 to independent host receiver",
+      "systemShareText": true,
+      "realUiActions": true,
+      "notificationGranted": true,
+      "validationAccessibilityService": true,
+      "sendRetries": 0,
+      "processRestarts": 0,
+      "deviceTest": false,
+      "fileSendTest": false,
+      "wifiDiscoveryTest": false
+    },
+    "nextServer": {
+      "passed": true,
+      "deviceTest": false,
+      "wifiDiscoveryTest": false,
+      "transport": "ADB reverse TCP to independent Linux host Next TLS service",
+      "realUiActions": true,
+      "sendRetries": 0,
+      "processRestarts": 0,
+      "checks": [
+        "uiPairWithPinnedFingerprint",
+        "uiAuthenticatedBrowse",
+        "uiDownloadAndIndependentSandboxReadBack",
+        "uiSystemShareUploadAndIndependentServerReadBack",
+        "keepBothPreservesOriginal",
+        "uiProfileListSelectUpdateAlternatePort",
+        "uiCancelThenDeleteProfile",
+        "downloadAndRemoteAuthorizationPreserved"
+      ],
+      "pairingSelection": {
+        "systemDocumentPicker": true,
+        "cancelAndReopen": true,
+        "manualSandboxPath": false
+      },
+      "download": {
+        "bytes": 65818,
+        "sha256": "e7f20018e76c5bcbcfdfec3bcf8510ca43259a263dea4a3e3f28ac340c20fb86",
+        "emptyFile": true,
+        "emptyDirectory": true,
+        "unicodePath": true
+      },
+      "upload": [
+        {
+          "name": "中文 sample (2).bin",
+          "bytes": 131106,
+          "sha256": "220c7482d4da0a96aa1d6547953b3cc343d94712f370559ae77024b4f592dbd2"
+        },
+        {
+          "name": "empty zero (2).bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "visualReviewPending": true
+  },
+  "archive": "DuktoNextMobile/release/development/test-evidence/android-next-9db9c932",
+  "visualReviewPending": false,
+  "limits": [
+    "Android15 x86_64模拟器通过原生转译运行原始arm64 APK",
+    "ADB reverse连接独立Linux Next服务，不代表Wi-Fi发现、手机真机、桌面互通或Server2012",
+    "未验证正式签名与长期后台运行"
+  ],
+  "files": [
+    {
+      "path": "accessibility-appops.txt",
+      "bytes": 34,
+      "sha256": "9c1ba6e22851a4d338b02a4f2865dfe287d44589076a18c9763bba245901978b"
+    },
+    {
+      "path": "accessibility-bound.xml",
+      "bytes": 4860,
+      "sha256": "8be6cd1f3e0ea6f85d039c42db72c41cde08f1655a0b6b9ed6186dfcecd13ee5"
+    },
+    {
+      "path": "accessibility-helper/aligned.apk",
+      "bytes": 9177,
+      "sha256": "36a5876b9ed6ad86a1ed645a6d77198f89dec15010fd613119f3e526bb1bea58"
+    },
+    {
+      "path": "accessibility-helper/assets/empty",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "accessibility-helper/assets/sample",
+      "bytes": 131106,
+      "sha256": "220c7482d4da0a96aa1d6547953b3cc343d94712f370559ae77024b4f592dbd2"
+    },
+    {
+      "path": "accessibility-helper/classes/org/duktonext/validation/ValidationAccessibility$1.class",
+      "bytes": 988,
+      "sha256": "325e0526dd0209d4449c9a136c40719484cd7b902147cd470ad89f69700495bd"
+    },
+    {
+      "path": "accessibility-helper/classes/org/duktonext/validation/ValidationAccessibility.class",
+      "bytes": 6158,
+      "sha256": "c00f3a29a31c0195373489c54450c9ef0411a8ba4ad684d1be1b86c823a9a331"
+    },
+    {
+      "path": "accessibility-helper/classes/org/duktonext/validation/ValidationActivity.class",
+      "bytes": 360,
+      "sha256": "ba698b8c43c91a3f9ff38b91f6543306f6f7771c87d59b592dafed6b0abfb29a"
+    },
+    {
+      "path": "accessibility-helper/classes/org/duktonext/validation/ValidationFiles.class",
+      "bytes": 3997,
+      "sha256": "19ad92ea150a12a317d00d5476cd5eb07f251203200ffa90bd883c143315cb68"
+    },
+    {
+      "path": "accessibility-helper/classes/org/duktonext/validation/ValidationShareActivity.class",
+      "bytes": 1805,
+      "sha256": "2d70110e0f61e216090eb566acb80f0c462bd7d40cf03a7292454c9e69b66c36"
+    },
+    {
+      "path": "accessibility-helper/dex/classes.dex",
+      "bytes": 11440,
+      "sha256": "418efcefd9181740d8b74d010665ca8d2e8dd22c6de52823eb7c655ed415b6da"
+    },
+    {
+      "path": "accessibility-helper/helper.apk",
+      "bytes": 16969,
+      "sha256": "81c7c954a8c9f50dd14dba27753b45dd6affc4fbc3472e4d29d4366fbe206293"
+    },
+    {
+      "path": "accessibility-helper/helper.apk.idsig",
+      "bytes": 5514,
+      "sha256": "567b19eca1afdaa281bec5df3e932f3dd6707543a8bdc809602ffd28a000a525"
+    },
+    {
+      "path": "accessibility-helper/unsigned.apk",
+      "bytes": 9172,
+      "sha256": "629cfa9d271fdf2c233575b164bef9eab19349c8b56e74ead8ecc2e9bee69666"
+    },
+    {
+      "path": "accessibility-helper/validation.jks",
+      "bytes": 2608,
+      "sha256": "e6f201ab3381b7a8774d453b2577c011bec8b6da96131cefdf21d92567aaa6be"
+    },
+    {
+      "path": "accessibility-helper-log.txt",
+      "bytes": 98,
+      "sha256": "7ec393fa76a3fc7ca8daa6ae99476531bc31f10c8c9b9671a6991db8cd46d691"
+    },
+    {
+      "path": "accessibility-services.txt",
+      "bytes": 5262,
+      "sha256": "a5e372b32cc3dd3677cdd8263a4a6121c352f789aa50a4cd0e736d1c3e266ad4"
+    },
+    {
+      "path": "accessibility-settings.json",
+      "bytes": 124,
+      "sha256": "7eaef24268d453c3630fd2617f2fc0f49d4a6ab6c338a3e7decb4027ba53529c"
+    },
+    {
+      "path": "activity.txt",
+      "bytes": 30321,
+      "sha256": "1f15c02ab45a21a58e4e2c87578a58ba77ef151d5c4b62cf9afbc4f2681c080b"
+    },
+    {
+      "path": "android-startup.json",
+      "bytes": 3091,
+      "sha256": "38a5abffa29acad2b97714bdfb84ffee7f4a89f7e11eed4d085c987dc6968274"
+    },
+    {
+      "path": "final-logcat.txt",
+      "bytes": 33018,
+      "sha256": "3aed13d4f3a9ca770efa0bb11dd2ecb8b45501548e5141679b45385c4b7c1ccb"
+    },
+    {
+      "path": "github-job.log",
+      "bytes": 136111,
+      "sha256": "052e1aefc0fa3dbac86eeb290728128f4c6fd33b22ac4dd080aaf72849411ced"
+    },
+    {
+      "path": "logcat.txt",
+      "bytes": 10279,
+      "sha256": "bd0df634b61e094b367e2980d05a81323609bfa9b3181bb849788e1cdf4c06b9"
+    },
+    {
+      "path": "next-server/adjacent-1795960973452807534.xml",
+      "bytes": 59209,
+      "sha256": "63bfc15c7575e513acf0e93fa4614cde8f89e704a5245bfe7a643b68ca931704"
+    },
+    {
+      "path": "next-server/adjacent-1795960984240489763.xml",
+      "bytes": 59083,
+      "sha256": "508a00a268eded8e0f7573ba9a98579cb69b54255ef21459167bd9fea8c29397"
+    },
+    {
+      "path": "next-server/adjacent-1795961009495687967.xml",
+      "bytes": 59659,
+      "sha256": "d35b3b739b6e56e9b1039babe283d347d7d806fc1cb7a5f9f94c789433a8fb88"
+    },
+    {
+      "path": "next-server/cancel-profile-delete.xml",
+      "bytes": 63094,
+      "sha256": "af098ae53584738251535d5509c305bf819e6cec2521443a261bccb2cecd5212"
+    },
+    {
+      "path": "next-server/confirm-profile-delete.xml",
+      "bytes": 63094,
+      "sha256": "dcd79f3eafa4c30ecd81e14f02123e6c6a7c5de412a2b49270f9b37e240421c8"
+    },
+    {
+      "path": "next-server/download-choose-directory.xml",
+      "bytes": 64700,
+      "sha256": "6fccca5f4f350e6ac232050b3098b4b6166db8ac06c993472c281088ba90530f"
+    },
+    {
+      "path": "next-server/expand-pair.xml",
+      "bytes": 59204,
+      "sha256": "b1260d618ad8f2e3ca3fffb1d21a220140787514ef198a3de7e7e64e0aea80c9"
+    },
+    {
+      "path": "next-server/home-0.xml",
+      "bytes": 15253,
+      "sha256": "b98ed5ec9e44d99b1b92afdf07d8e2b78534ea23ace20f57caba6e4aee3425f1"
+    },
+    {
+      "path": "next-server/next-server.json",
+      "bytes": 1210,
+      "sha256": "49467c666900b048fd2088d0a19b48ddab397428dd7d1b4a6bcc5edefe48f093"
+    },
+    {
+      "path": "next-server/open-server.xml",
+      "bytes": 15253,
+      "sha256": "46746a8a7508b27b69c3cc4cee745b14c8762c127d3a83550eeee9729fab4c71"
+    },
+    {
+      "path": "next-server/pairing-cancel-0.xml",
+      "bytes": 7898,
+      "sha256": "41609e0418108675a7db547b9882d65ed81cfd5b483239a0a6baa370507107d7"
+    },
+    {
+      "path": "next-server/pairing-cancel-1.xml",
+      "bytes": 59083,
+      "sha256": "216d083fa9efdc8125b9d09aa03d6de04bdd5526cbaf69934c7aaf940c8ae4fc"
+    },
+    {
+      "path": "next-server/pairing-import-1795960990606579593.xml",
+      "bytes": 59150,
+      "sha256": "21c6d674153b6e607ecedc5a6a4ba7f93c9d7aaa63427c4b48e056292476bc2c"
+    },
+    {
+      "path": "next-server/pairing-picker-cancel.xml",
+      "bytes": 7898,
+      "sha256": "032b2322e47de75f434172994ace586a9c141a97a7a6da9aac5bca4da02c3a21"
+    },
+    {
+      "path": "next-server/pairing-select.xml",
+      "bytes": 8804,
+      "sha256": "dd83238de7f7d46982ea87a6d3866568a9523a9cbd1cf14ce421d7bb089fd0e3"
+    },
+    {
+      "path": "next-server/picker-downloads.xml",
+      "bytes": 4478,
+      "sha256": "98eaa0038ac8b539aebcc3f331ed9f46981058fa0d80767d60a12829229d65b0"
+    },
+    {
+      "path": "next-server/picker-initial.xml",
+      "bytes": 4478,
+      "sha256": "5d965913cf3890fcabbaa2d432f6f090fad4248bea74c0347295768d47ecf84c"
+    },
+    {
+      "path": "next-server/picker-roots.xml",
+      "bytes": 7898,
+      "sha256": "742b9146224f69f9bced896b97e7fcf08fec69fec79fd030ba968140282a4868"
+    },
+    {
+      "path": "next-server/reopen-server.xml",
+      "bytes": 15164,
+      "sha256": "1abae0de6764e3236cb479dbbce935ba83201a90ad5408417da20838f93ee77d"
+    },
+    {
+      "path": "next-server/return-home.xml",
+      "bytes": 59863,
+      "sha256": "ceef935e922340b6b381a38f299b686cb6fd44751606ed3dcc88ca553414dcd1"
+    },
+    {
+      "path": "next-server/seek-1795960959743157870.xml",
+      "bytes": 59208,
+      "sha256": "5b96b740b7e09bb144eaee85a3b08760112be06c7da5ea5ce8383aaae5fa6b8a"
+    },
+    {
+      "path": "next-server/seek-1795960964441316095.xml",
+      "bytes": 59209,
+      "sha256": "d86c7a20f48d7f88fd7483c8acb34e0489b60bc609b25681b456547ab89ea26e"
+    },
+    {
+      "path": "next-server/seek-1795960972810673353.xml",
+      "bytes": 59209,
+      "sha256": "00e09aebe38ed25f34832eec4c4515a980ff20a9b2c6086667c88fa8c6ebcb41"
+    },
+    {
+      "path": "next-server/seek-1795960983402275867.xml",
+      "bytes": 59083,
+      "sha256": "95d9342d93d31c9578d38887d53ce94a4a1c097d2bbc8677314e19b5ec195664"
+    },
+    {
+      "path": "next-server/seek-1795960993066837104.xml",
+      "bytes": 59086,
+      "sha256": "ba0272d7f1000fef8b8cdd4b101a15456db06aeec1277aa7080a6edb8bc6c7b2"
+    },
+    {
+      "path": "next-server/seek-1795960994201121198.xml",
+      "bytes": 59092,
+      "sha256": "ee2d5914f2341718ca7724f7d69fda14a6874aa2b02677f22db1d3f357232448"
+    },
+    {
+      "path": "next-server/seek-1795961000162786039.xml",
+      "bytes": 59134,
+      "sha256": "526568edf2f6869a81963e7d42a09ffad1961c013479dce61ab1caf55790a4bd"
+    },
+    {
+      "path": "next-server/seek-1795961001278303203.xml",
+      "bytes": 59128,
+      "sha256": "230d136e063399ecb19bb84ab66ae1eeeab174134148501031cdb4606b653465"
+    },
+    {
+      "path": "next-server/seek-1795961002523415675.xml",
+      "bytes": 59124,
+      "sha256": "f3444fcb00091b238891aa201711fdc40c6780be9bebdf4fd9b1573dc6d90515"
+    },
+    {
+      "path": "next-server/seek-1795961004892395598.xml",
+      "bytes": 59641,
+      "sha256": "47d9ebe4179d2cf455825bc171520412a512b7c8fc090daf34c20c7c46b202f4"
+    },
+    {
+      "path": "next-server/seek-1795961007285863230.xml",
+      "bytes": 59648,
+      "sha256": "3593d0bc70c3de581a7edfaa07ef6a20806b16e7cdb37858bfa1dc2d7a5e2006"
+    },
+    {
+      "path": "next-server/seek-1795961008510912679.xml",
+      "bytes": 59659,
+      "sha256": "e6e0df6585438f1914074474991668cf6635a52d279c448a6adef60828f66102"
+    },
+    {
+      "path": "next-server/seek-1795961013664427699.xml",
+      "bytes": 59660,
+      "sha256": "60927d5dfccce80ff02f2d6a0290dd091dab800b8abcfd46b73a9fc4c9ab66ed"
+    },
+    {
+      "path": "next-server/seek-1795961015553897310.xml",
+      "bytes": 59643,
+      "sha256": "a410adfbe0409790596372fcdd71f67d2b4c7263d5bb980cea9a97be6e93b142"
+    },
+    {
+      "path": "next-server/seek-1795961023326930846.xml",
+      "bytes": 59883,
+      "sha256": "8cafac0acf7c66cbbd82db46e4be293cd56037c33d8f6e76ed13bc8e0d341b41"
+    },
+    {
+      "path": "next-server/seek-1795961024404316762.xml",
+      "bytes": 59857,
+      "sha256": "dff00561c6f8d0761931b4c8d0ea4b5b43efc579e67fbee0bc3cc7e8eb0b3179"
+    },
+    {
+      "path": "next-server/seek-1795961028538771531.xml",
+      "bytes": 59868,
+      "sha256": "28b1e12d06f1d508d13c2de8382c29d49c84a735ae9aa395c4beb9c2f84397f1"
+    },
+    {
+      "path": "next-server/seek-1795961029531154130.xml",
+      "bytes": 59880,
+      "sha256": "90cc9f02694f64b16a7a44141c91ac3f6c1b1bca088d20c2592d3438c8e4e8c7"
+    },
+    {
+      "path": "next-server/seek-1795961031037881493.xml",
+      "bytes": 59867,
+      "sha256": "cf37c858bdaaeb618fb7be05c07dc812890f152be2e6695cf34bd6f9f49e17d4"
+    },
+    {
+      "path": "next-server/seek-1795961037429034233.xml",
+      "bytes": 60482,
+      "sha256": "dd0782fa9a3535a58f4d465cebb89792e69c0f5478d9863cff9d1676aa5ec5d5"
+    },
+    {
+      "path": "next-server/seek-1795961040685435923.xml",
+      "bytes": 60459,
+      "sha256": "7bf6424878390a1a8db599e14cebefaaed01048a490c9d94c933b2b12bf40b59"
+    },
+    {
+      "path": "next-server/seek-1795961043182064671.xml",
+      "bytes": 60442,
+      "sha256": "2c2f71a8e827e1d500d11ea73593b4b72e3793b457aa93b0d852df01f5eeed5a"
+    },
+    {
+      "path": "next-server/seek-1795961048113598639.xml",
+      "bytes": 60440,
+      "sha256": "13edc9df8defa5332cdf98173ab3f2f91afaaf6a86fb2bc86b7660084d6d0214"
+    },
+    {
+      "path": "next-server/seek-1795961050995893361.xml",
+      "bytes": 59897,
+      "sha256": "ebe9e211fab14153955f119c7fe1d5ffefae6ffb03b3f6f9e74d4df17bc29fac"
+    },
+    {
+      "path": "next-server/seek-1795961051961813870.xml",
+      "bytes": 59914,
+      "sha256": "953eabe930447a0c25cb0fbada19a107f49579fba25bc3583df6938030011bec"
+    },
+    {
+      "path": "next-server/seek-1795961056473939727.xml",
+      "bytes": 60463,
+      "sha256": "c152057e5388ad0d4e32cfa3eaa8973124ca539e0d2da136d82a027f02f4c421"
+    },
+    {
+      "path": "next-server/seek-1795961058226100647.xml",
+      "bytes": 60440,
+      "sha256": "bb54fca7e141bf27aa6b2fc35e81072a3609dfb73687f403160eb982c6fdb1df"
+    },
+    {
+      "path": "next-server/seek-1795961059944002051.xml",
+      "bytes": 60440,
+      "sha256": "e3401b03afc7250ec450c222fa0ded5cb6fbaebfde0a03be39dfccc6b3adc956"
+    },
+    {
+      "path": "next-server/seek-1795961062030938097.xml",
+      "bytes": 60478,
+      "sha256": "e89f2057735e42a39915acf2df1fac6039117a5489852421df4c2a153c147af3"
+    },
+    {
+      "path": "next-server/seek-1795961065292268809.xml",
+      "bytes": 60480,
+      "sha256": "818ae475a019ab553a5339d0ec82e6becc6c68082606a70ecc2841eef6b4d532"
+    },
+    {
+      "path": "next-server/seek-1795961072130216715.xml",
+      "bytes": 59979,
+      "sha256": "e6fe9b002be34f2dc4bb3550342498be908b3a1e0f20515b5f41c91eb7be376f"
+    },
+    {
+      "path": "next-server/seek-1795961074079093322.xml",
+      "bytes": 59934,
+      "sha256": "e4f84d838f36b84695f4332f7724d2c19bcc1aff3e6f014a281628082a65bdff"
+    },
+    {
+      "path": "next-server/service-events.jsonl",
+      "bytes": 635,
+      "sha256": "c2a87cf8bf34dd8898693363c759212d2ea45f870526320ec02da534c78b6c1c"
+    },
+    {
+      "path": "next-server/service-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "next-server/share-ready.xml",
+      "bytes": 15164,
+      "sha256": "cabde851c027c5c54da9c6fe69105d9814014844e53ae81c4f1074156fe30923"
+    },
+    {
+      "path": "next-server/status-1795960995004186037.xml",
+      "bytes": 59198,
+      "sha256": "f7eaca87bdeb7fb05d5f21db7a7eaa723ff89fe356998a3c74f603df1aef3a93"
+    },
+    {
+      "path": "next-server/status-1795960999572838130.png",
+      "bytes": 160235,
+      "sha256": "12ef0785616f4808539d72eacce800ef42cff43d89d5ed8c951531b8fa7968bb"
+    },
+    {
+      "path": "next-server/status-1795961003039076729.xml",
+      "bytes": 59699,
+      "sha256": "c03f13b99e159520aaa4b9fcbcd4e07941cb487ee1998c5ee20a10d5a0c264a5"
+    },
+    {
+      "path": "next-server/status-1795961004595499604.png",
+      "bytes": 157913,
+      "sha256": "9ce8e617f3addd370ac3246cbb975616b790a548c2a3c7c578ff907320752566"
+    },
+    {
+      "path": "next-server/status-1795961016386296965.xml",
+      "bytes": 59897,
+      "sha256": "8abe20ebaced638752f83e64e29d092532ee3307d56f8e5f4c466c3de0048ef0"
+    },
+    {
+      "path": "next-server/status-1795961018752447167.xml",
+      "bytes": 59948,
+      "sha256": "56d8bef37fcc116087968a0035d94ab869c20a0a15782e997e3bc8a85824f3e7"
+    },
+    {
+      "path": "next-server/status-1795961021094437748.xml",
+      "bytes": 59863,
+      "sha256": "9b0994423a611aa0ecbbb4633f367a6db9bced4e29b81f33e4e5e7191c85990e"
+    },
+    {
+      "path": "next-server/status-1795961021559240023.png",
+      "bytes": 165685,
+      "sha256": "6ed8cc14d5a43e5257fdc7091661cdd90c42d33949eb6db145107c74f900b2b0"
+    },
+    {
+      "path": "next-server/status-1795961025101890502.xml",
+      "bytes": 59929,
+      "sha256": "c8fc105b5adcb004286063517cb1ff74b6f6174384baa800f03f10b90eb4db47"
+    },
+    {
+      "path": "next-server/status-1795961028247722911.png",
+      "bytes": 165709,
+      "sha256": "aeabd2500ca03ddb90da56eda6fbfa7bc3298b0a1b4b7a4a1c4b224354770db0"
+    },
+    {
+      "path": "next-server/status-1795961031689526331.xml",
+      "bytes": 60482,
+      "sha256": "7384bf22f174404fd3810dd868701016c8b1036437365825d07a019552caf9ae"
+    },
+    {
+      "path": "next-server/status-1795961035905665634.png",
+      "bytes": 198243,
+      "sha256": "933296807e0fc188fc76da9f64a8faea7a0e8e22ed8d80c6b6be978cbc3235aa"
+    },
+    {
+      "path": "next-server/status-1795961049257794974.xml",
+      "bytes": 59897,
+      "sha256": "61a8421fe6e3070b31e4534be4325484dc006dfa375d1150a4c6ae8330918e7c"
+    },
+    {
+      "path": "next-server/status-1795961050757027338.png",
+      "bytes": 215171,
+      "sha256": "480a8d01e2d8a429e4f516dc52377a1817c50d8f0a17b029b6fc466d7ad3951d"
+    },
+    {
+      "path": "next-server/status-1795961052795170429.xml",
+      "bytes": 60463,
+      "sha256": "922812fa0168a7225988fc8bbdfe4e756e620f6dd24efcbd2ed6a0fd3e90e1fc"
+    },
+    {
+      "path": "next-server/status-1795961055426616472.png",
+      "bytes": 197525,
+      "sha256": "eddf36fa7a34b15ed77d94df9a3f04fb5e2d9f051e55174be90f0e73670f3c70"
+    },
+    {
+      "path": "next-server/status-1795961068536186399.xml",
+      "bytes": 59979,
+      "sha256": "b903cea69ca1f8f36db6d6a8fdbf01dccbb6a0b486d73a7052e0241442a03b21"
+    },
+    {
+      "path": "next-server/status-1795961070713352835.png",
+      "bytes": 153401,
+      "sha256": "b4151cdcdb8fb44f28a076a4d21dd48afcb870efb31228fdf8d27f3919e1ec40"
+    },
+    {
+      "path": "next-server/status-1795961075592762304.xml",
+      "bytes": 59857,
+      "sha256": "9f1433f0d7878f9bb7bdaf3227de2113e85a54145e6a355c7794d3b98e4b746a"
+    },
+    {
+      "path": "next-server/status-1795961077938673151.png",
+      "bytes": 243913,
+      "sha256": "9d8be8ab04b473c4cfea80e4e52e572d00573556bc1bfa9bff31ace8466357ce"
+    },
+    {
+      "path": "r6-send/address-entered.png",
+      "bytes": 182832,
+      "sha256": "bafaa2d7f0b6e22e5c383d4013aee4acfbf42bd188cf1f21ef2b37283f4d07b6"
+    },
+    {
+      "path": "r6-send/initial.xml",
+      "bytes": 15396,
+      "sha256": "73152ce7cc618c05b43216acc727fc2815340a6e0b8382ac49137305629ff14e"
+    },
+    {
+      "path": "r6-send/input-method.txt",
+      "bytes": 690924,
+      "sha256": "1e26ee0f0b86b75b15c868fffea94df1a94a5c9d350084cc12c2d67f36868a31"
+    },
+    {
+      "path": "r6-send/manual.xml",
+      "bytes": 13774,
+      "sha256": "7e8e6a3b2f20180c986139dbe26d92a1872179c949ab940ad1e3f97e53d8da0c"
+    },
+    {
+      "path": "r6-send/send-completed.png",
+      "bytes": 179970,
+      "sha256": "e05ab3c7b9590cd58538d5a625a01b0ce298ad17ba8dac3d364eae25c1bf8771"
+    },
+    {
+      "path": "r6-send/send-editor.png",
+      "bytes": 188600,
+      "sha256": "48e4cbf0aa0b8fabb6cc22564510bdd6bcf963b54ffdecee2a728f29aae17762"
+    },
+    {
+      "path": "r6-send/share-launch.txt",
+      "bytes": 334,
+      "sha256": "0a919fb425b9303bf242d904ae48f5d8df19255f60458a92f45b3e60f28ebf62"
+    },
+    {
+      "path": "r6-send/share-ready.xml",
+      "bytes": 13774,
+      "sha256": "46dba6356d95d1a4bf54e2149aa301a7753062af15825faa1d6e4ab05ede186b"
+    },
+    {
+      "path": "r6-send/shared-text.xml",
+      "bytes": 19351,
+      "sha256": "fa3d986cbd24e50180fa4d84ed2ed2e6f7966c631c0dd0f51be7b935313bf3f8"
+    },
+    {
+      "path": "r6-send/submit.xml",
+      "bytes": 23117,
+      "sha256": "016174b90145b4406c8cb3001e9a90d3ae52876974b054b33a3f1bffb3724689"
+    },
+    {
+      "path": "r6-send/target.xml",
+      "bytes": 19360,
+      "sha256": "010c74cfc7fc2fdc871b93821ba121ec3b00fc76dd32469c8f9181030c53f3b0"
+    },
+    {
+      "path": "r6-send/welcome.xml",
+      "bytes": 15396,
+      "sha256": "89fbe836b93407ba5fab648b3f8aa096637bc0d6e30553ef40e3cf69e812a247"
+    },
+    {
+      "path": "startup.png",
+      "bytes": 184942,
+      "sha256": "762e663b216eee2075716202235af7cf0ad062bad91af7c029f12e50b2165dc9"
+    }
+  ],
+  "visualReview": {
+    "date": "2026-11-29",
+    "screenshotsReviewed": 9,
+    "observations": [
+      "配对成功、认证浏览与传输完成状态可见",
+      "资料首页显示 default 和原端口，编辑后显示新端口及认证成功状态",
+      "删除后列表为0项，选择状态清空且修改与删除入口禁用"
+    ],
+    "limits": [
+      "取消操作、下载字节和远端授权以原始测试收据及独立回读为证，静态截图不单独证明这些行为"
+    ]
+  }
+}
