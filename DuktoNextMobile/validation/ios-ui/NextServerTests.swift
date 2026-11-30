@@ -216,7 +216,8 @@ final class MobileSendTests: XCTestCase {
             origin.press(forDuration: 0.05, thenDragTo: target)
         }
         capture(app, "next-control-unreachable")
-        XCTFail("服务器控件无法滚入正文安全区域：" + element.label)
+        // 日期：2026-11-30；缺失元素只输出查询，避免读取label再次抛错遮蔽原始证据。
+        XCTFail("服务器控件无法滚入正文安全区域：" + String(describing: element))
     }
 
     // 日期：2026-11-26；参数逐键从真实键盘输入，完成键退出键盘后才继续滚动。
@@ -388,7 +389,9 @@ final class MobileSendTests: XCTestCase {
         serverSeek(app, toggle, towardStart: true)
         toggle.tap()
         serverStatus(app, "本页已保存资料 1 项")
-        let row = app.buttons["default · 已配对\n__NEXT_TARGET__"]
+        // 日期：2026-11-30；实际Qt资料行暴露为Other，子标签为StaticText，以容器角色精确选择。
+        let row = app.otherElements.matching(NSPredicate(
+            format: "label == %@", "default · 已配对\n__NEXT_TARGET__")).firstMatch
         serverSeek(app, row)
         row.tap()
         let target = app.textFields["新服务器 IP:端口"]
